@@ -31,7 +31,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}img,svg{max-width:100%;display:b
 .b3{border-color:currentColor;background:transparent;color:inherit}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute)}
 .tag{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--blue)}
-:root[data-theme=dark] .tag{color:#9fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#9fb0ff}}
+:root[data-theme=dark] .tag{color:#9fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-skin=a]) .tag{color:#9fb0ff}}
 
 /* top strip + header */
 .strip{background:#0b1020;color:#cfd5f5;font-size:14px;padding:8px max(5vw,16px)}
@@ -61,7 +61,7 @@ nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--blue)}
 .dir:hover{transform:translateY(-4px)}
 .dir p{margin:0 0 auto}.dir .go{font-weight:700;margin-top:18px}
 .d1{background:var(--sun);color:#0b1020}.d2{background:var(--blue);color:#fff}.d3{background:#0b1020;color:#fff}
-:root[data-theme=dark] .d3{background:#1b2350}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .d3{background:#1b2350}}
+:root[data-theme=dark] .d3{background:#1b2350}@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-skin=a]) .d3{background:#1b2350}}
 
 /* kids courses */
 .soft{background:var(--soft)}
@@ -236,7 +236,7 @@ h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.025em}
 h3{font-weight:700;letter-spacing:-.01em}
 .btn{border-radius:12px}
 .b2{background:#141414;color:#fff}.b2:hover{background:#333}
-:root[data-theme=dark] .b2{background:#f1f1ec;color:#141414}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b2{background:#f1f1ec;color:#141414}}
+:root[data-theme=dark] .b2{background:#f1f1ec;color:#141414}@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-skin=a]) .b2{background:#f1f1ec;color:#141414}}
 .b1{background:var(--sun)}.b1:hover{background:#ffb72e}
 .tag{background:color-mix(in srgb,var(--sun) 22%,transparent);color:var(--ink)!important;border-radius:8px}
 nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--sun)}
@@ -429,47 +429,46 @@ html[data-skin=b] .ex{color:#ff8a5c}
 .skinsw button{min-height:40px;min-width:44px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:#fff;font:700 14px Onest,sans-serif;cursor:pointer}
 .skinsw button[aria-pressed=true]{background:#fff;color:#0a0a0a}
 @media(max-width:600px){.skinsw{bottom:84px;left:10px;padding:4px}.skinsw button{min-height:36px;padding:0 8px;font-size:13px}.skinsw span{display:none}}
-html[data-skin=c] .quizband .tag{color:#bdbdb6!important}
+html[data-skin=c] .quizband .tag{color:color-mix(in srgb,var(--bg) 75%,transparent)!important}.shero .tag{color:#141414!important}
 
 /* ===== v8 интерактив ===== */
-.rb svg{width:100%;height:auto;touch-action:none;user-select:none}
-.part{cursor:grab;transition:filter .2s}.part.grab{cursor:grabbing;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
-.part.in{cursor:default}.part:focus-visible{outline:none;filter:drop-shadow(0 0 0 3px #f5a400) drop-shadow(0 0 6px #f5a400)}
-.slot{transition:opacity .3s}.slot.ok{opacity:0}
-.rb-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
-.rb-msg{margin:0;font-weight:600}
-.rb-bar .btn{min-height:46px;padding:0 18px;font-size:15px}
-.wh{transform-box:fill-box;transform-origin:center}
-.alive .wh{animation:spin 1.6s linear infinite}
-.alive .eyes2{animation:eyes 2.6s infinite;transform-box:fill-box;transform-origin:center}
-.alive .wave{animation:wave 1.2s ease-in-out infinite;transform-origin:13px 6px}
-@keyframes wave{50%{transform:rotate(-28deg)}}
-.alive .led{animation:blink .8s infinite}
 
-/* ---- сцена ден/нощ ---- */
-.hero8{padding-bottom:0;padding-top:clamp(20px,4vw,64px)}
-.hhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:end}
+/* ---- сцена ден/вечер ---- */
+.hero8{padding-top:clamp(24px,4vw,64px);padding-bottom:clamp(8px,2vw,24px)}
+.hhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,64px);align-items:center}
 @media(max-width:900px){.hhead{grid-template-columns:minmax(0,1fr)}}
-.hhead h1{margin-bottom:0;max-width:13ch}
-.hhead .lead{margin-bottom:18px}
-.sunsc{margin:clamp(8px,2vw,24px) 0 0;position:relative}
-.sunsc-stage{position:relative;height:clamp(300px,44vw,640px);overflow:hidden;
- -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 82%,transparent 100%)}
-@media(max-width:700px){.sunsc-stage{height:auto;aspect-ratio:4/3.4}}
-.sunsc-svg{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#sHandle{cursor:grab;touch-action:none;outline:none}#sHandle:active{cursor:grabbing}
-#sHandle:focus-visible #sRing{stroke:#f5a400;stroke-width:6;opacity:1!important}
-.sunsc-svg #sSun{transition:opacity .6s}
-.fl{transition:opacity .5s}
-.fl .fg{stroke:#ffd77a;stroke-opacity:.22;stroke-width:7}
-.fl .fd{stroke:url(#sFlow);stroke-width:4;stroke-dasharray:2 22;filter:drop-shadow(0 0 4px #ffcf5a)}
-.sunsc-cap{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;align-items:baseline;text-align:center;padding:0 max(5vw,16px);margin-top:-4px;font-size:clamp(14px,1.4vw,16px);color:var(--mute);min-height:3em}
-.sunsc-hint{font-weight:700;color:var(--ink);white-space:nowrap}
-.sunsc.used .sunsc-hint{display:none}
-.sunsc-st b{color:var(--ink)}
-.hero8b{padding-top:clamp(16px,3vw,40px)}
+.hhead h1{max-width:13ch;margin:14px 0 16px}
+.hhead .lead{margin-bottom:24px;max-width:46ch}
+.sunsc{margin:0;border-radius:28px;overflow:hidden;position:relative;aspect-ratio:5/4;background:#cfe3f3;isolation:isolate}
+@media(max-width:900px){.sunsc{aspect-ratio:4/3}}
+.sunsc-stage{position:absolute;inset:0}
+.sunsc-svg{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+.whysec{text-align:center}.whysec h2{margin-inline:auto;max-width:32ch}.whysec .why p{margin-inline:auto}
+.hero8b{padding-top:clamp(8px,2vw,24px)}
+.path{display:flex;flex-direction:column;justify-content:flex-end}
+.path .pbody{position:relative;padding-top:clamp(60px,10vw,120px)}
+.pbody .ex{font-size:12px;padding:1px 7px;opacity:.85;vertical-align:middle}
+@media(max-width:420px){.path{min-height:280px}.pbody{padding:16px}.pbody b{font-size:22px}.pbody>span:not(.btn){font-size:15px}.pk{font-size:13px}.pbody .btn{min-height:44px;font-size:15px;white-space:nowrap}}
+/* ---- робот ---- */
+.rb-svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.rb-stage{fill:none}.rb-svg{background:var(--soft);border:1px solid var(--line);border-radius:22px}
+.rb-floorline{stroke:var(--mute);stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+#rbShadow{fill:#000}
+.rb-slots *{fill:none;stroke:var(--mute);stroke-opacity:.55;stroke-width:2.5;stroke-dasharray:8 8}
+.rb-slots .hint,.rb-slots .hint *{stroke:#f5a400;stroke-opacity:.9}
+.rb-slots .near,.rb-slots .near *{stroke-dasharray:none;stroke-width:4}
+.rb-slots .ok{opacity:0;transition:opacity .3s}
+.rb-tray{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:opacity .5s}
+.rb-traylbl{fill:var(--mute);font:700 16px Onest,sans-serif;transition:opacity .5s}
+.rb.done #rbTray{opacity:0;transition:opacity .5s}
+.rbp{cursor:grab;touch-action:none}.rbp.grab{cursor:grabbing;filter:drop-shadow(0 12px 14px rgba(0,0,0,.28))}.rbp.in{cursor:default;touch-action:pan-y}
+.rbp:focus-visible{outline:none;filter:drop-shadow(0 0 4px #f5a400) drop-shadow(0 0 2px #f5a400)}
+.rb-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.rb.done [data-rb-auto]{display:none}.rb-msg{margin:0;font-weight:600}.rb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.rb-bar .btn{min-height:46px;padding:0 18px;font-size:15px}
+html[data-skin=b] .endcta .b3{color:#0b0b0a}
 /* ---- телефон ---- */
-body{overflow-wrap:break-word}@media(max-width:360px){main .btn{width:100%;text-align:center}}@media(max-width:330px){.mbar .btn{font-size:14px;padding:0 6px}}footer li,footer a{overflow-wrap:anywhere}
+body{overflow-wrap:break-word}@media(max-width:360px){main .btn{width:100%;text-align:center}}@media(max-width:330px){.mbar .btn{font-size:14px;padding:0 6px;white-space:nowrap}}@media(max-width:250px){.mbar .btn{font-size:13px;padding:0 4px}}footer li,footer a{overflow-wrap:anywhere}
 @media(max-width:700px){.hhead{gap:12px}.hhead .tag{font-size:13px}.hhead .lead{font-size:16px;margin-bottom:14px}.hhead .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hhead .cta .btn{width:auto;padding:0 8px;font-size:15px}}
 @media(max-width:330px){.hhead .cta{grid-template-columns:1fr}}
 
@@ -518,11 +517,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <div data-page="home">
 <section class="band hero2 hero8"><div class="in">
   <div class="hhead"><div><span class="tag">STEM кръжоци, соларни обучения и 3D изработка · Пловдив, Варна, Габрово</span>
-  <h1>Създавай. Програмирай. Изобретявай.</h1></div>
-  <div><p class="lead">Учим с реални уреди, не с презентации: децата правят свои проекти, а възрастните се учат да монтират соларни системи.</p>
-  <div class="cta"><a class="btn b2" href="#stem">Кръжоци за деца</a><a class="btn b3" href="#solar">Соларен курс</a></div></div></div>
-</div></section>
-<figure class="sunsc" id="sunsc" data-mode="day" aria-label="Къща със соларни панели. Плъзнете слънцето по небето и вижте как токът тръгва към дома.">
+  <h1>Създавай. Програмирай. Изобретявай.</h1>
+  <p class="lead">Учим с реални уреди, не с презентации: децата правят свои проекти, а възрастните се учат да монтират соларни системи.</p>
+  <div class="cta"><a class="btn b2" href="#stem">Кръжоци за деца</a><a class="btn b3" href="#solar">Соларен курс</a></div></div>
+  <figure class="sunsc" id="sunsc" data-mode="day" aria-label="Къща със соларни панели от сутрин до вечер">
 <div class="sunsc-stage">
 <svg class="sunsc-svg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
@@ -622,33 +620,24 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <path d="M1048 520 L1092 503 L1092 563 L1048 580Z" fill="url(#sWinL)" opacity=".85"/>
 </g>
 <g fill="none" stroke="#f7f3ea" stroke-width="5"><path d="M562 520 V604 M510 562 H614 M702 520 V604 M650 562 H754 M938 520 V604"/></g>
-<g id="sFlows" fill="none" stroke-linecap="round">
-  <g class="fl" id="flDC"><path class="fg" d="M984 470 C1004 488 1020 505 1030 524"/><path class="fd" d="M984 470 C1004 488 1020 505 1030 524"/></g>
-  <g class="fl" id="flAC"><path class="fg" d="M1022 566 C960 640 800 632 640 606"/><path class="fd" d="M1022 566 C960 640 800 632 640 606"/></g>
-  <g class="fl" id="flGR"><path class="fg" d="M1124 446 C1200 470 1270 430 1322 392"/><path class="fd" d="M1124 446 C1200 470 1270 430 1322 392"/></g>
-</g>
-<g id="sHandle" tabindex="0" role="slider" aria-label="Слънце: час от деня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
-  <circle id="sRing" r="62" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
-  <circle r="90" fill="transparent"/>
-</g>
 </svg>
 </div>
-<figcaption class="sunsc-cap"><span class="sunsc-hint">☀ Плъзнете слънцето</span><span class="sunsc-st" aria-live="polite"><b>Обед.</b> Панелите захранват дома, а излишъкът отива в мрежата.</span></figcaption>
 </figure>
-
+  </div>
+</div></section>
 <section class="band hero8b"><div class="in">
   <div class="paths">
     <a class="path" href="#stem">
       <img src="https://www.uss-x.bg/images/stem/3d-pechat-modelirane.png" alt="Дете проектира модел за 3D печат" onerror="this.remove()">
-      <span class="pbody"><span class="pk">За деца от 5 до 12 години</span><b>STEM кръжоци</b><span>3D печат, Lego роботика и Infento. 8 занятия по 90 минути, до 10 деца.</span><span class="btn b1">Избери кръжок</span></span>
+      <span class="pbody"><span class="pk">Деца 5–12 г.</span><b>STEM кръжоци</b><span>3D печат, роботика и Infento.</span><span class="btn b1">Избери кръжок</span></span>
     </a>
     <a class="path" href="#solar">
       <img src="https://www.ussxacademy.bg/images/solar/solar-installation-02.jpg" alt="Монтаж на фотоволтаични панели" onerror="this.remove()">
-      <span class="pbody"><span class="pk">За възрастни, и без опит</span><b>Курс за монтажник на фотоволтаици</b><span>6 дни: 3 вечери онлайн и 3 дни практика. Следваща група на 22 февруари. От 470 €, място се запазва със 100 € капаро <span class="ex">пример</span></span><span class="btn b1">Запази място със 100 €</span></span>
+      <span class="pbody"><span class="pk">За възрастни</span><b>Курс по фотоволтаици</b><span>6 дни, група от 22 февруари <span class="ex">пример</span></span><span class="btn b1">Запази място</span></span>
     </a>
   </div>
   <div class="trust">
-    <span><b>Безплатна регистрация</b>, плащане на място</span>
+    <span>Кръжоци: <b>безплатна регистрация</b>, плащане на място</span>
     <span>С подкрепата на <b>ПГИКН „Акад. Благовест Сендов“</b></span>
     <a href="#quiz">Не знаете кой курс? Отговорете на 3 въпроса →</a>
   </div>
@@ -672,13 +661,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
   <div class="quiz" id="qz" aria-live="polite"></div>
 </div></section>
-<section class="band" style="padding-top:0"><div class="in">
+<section class="band whysec"><div class="in">
   <h2>Учим с реални неща, не с презентации.</h2>
   <div class="why">
     <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>8 × 90</b><h3>Занятия, не лекции</h3><p>Всеки курс е 8 занятия по 90 минути с ръце на работа.</p></div>
     <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3.3 4 1.9 4.5 4.5"/></svg></span><b>10</b><h3>Малки групи</h3><p>До 10 деца в група, за да стигне време за всяко.</p></div>
     <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><b>3 + 3</b><h3>Онлайн и практика</h3><p>Соларният курс е 3 вечери онлайн и 3 дни с реално оборудване.</p></div>
-    <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><b>0 €</b><h3>Регистрация</h3><p>Записването е безплатно, плащането е на място.</p></div>
+    <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><b>0 €</b><h3>Регистрация за кръжок</h3><p>За детските кръжоци записването е безплатно, плащате на място.</p></div>
   </div>
 </div></section>
 
@@ -793,40 +782,59 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </div></section>
 <section class="band rbsec"><div class="in">
   <div class="head"><div><h2>Опитайте като на кръжок.</h2><p class="lead" style="margin:0">Сглобете робота: хванете всяка част и я пуснете на мястото ѝ.</p></div></div>
-  <div class="rb">
-    <svg viewBox="0 0 640 360" role="img" aria-label="Робот за сглобяване">
-      <rect x="0" y="0" width="640" height="360" rx="20" fill="var(--soft)"/>
-      <rect x="60" y="300" width="300" height="10" rx="5" fill="#000" opacity=".06"/>
-      <g class="slots" fill="none" stroke="#b9b7ae" stroke-width="2.5" stroke-dasharray="7 7">
-        <rect class="slot" data-for="head" x="140" y="40" width="120" height="80" rx="18"/>
-        <rect class="slot" data-for="body" x="130" y="128" width="140" height="100" rx="14"/>
-        <rect class="slot" data-for="armL" x="100" y="138" width="26" height="80" rx="13"/>
-        <rect class="slot" data-for="armR" x="274" y="138" width="26" height="80" rx="13"/>
-        <g class="slot" data-for="wheels"><circle cx="160" cy="258" r="24"/><circle cx="240" cy="258" r="24"/></g>
+  <div class="rb" id="rb">
+    <svg class="rb-svg" viewBox="0 0 800 440" role="group" aria-label="Робот за сглобяване: хванете частите от кутията и ги сложете на мястото им">
+      <defs>
+        <linearGradient id="rbBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbe2e"/><stop offset="1" stop-color="#ef9a00"/></linearGradient>
+        <linearGradient id="rbHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e6dd"/></linearGradient>
+        <radialGradient id="rbEye"><stop offset="0" stop-color="#bff3ff"/><stop offset=".6" stop-color="#38c6ff"/><stop offset="1" stop-color="#1a7fd1"/></radialGradient>
+        <filter id="rbSh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <rect class="rb-stage" x="0" y="0" width="800" height="440" rx="24"/>
+      <g id="rbFloor"><path class="rb-floorline" d="M30 382 H770"/><ellipse id="rbShadow" cx="260" cy="384" rx="120" ry="12" filter="url(#rbSh)" opacity="0"/></g>
+      <g id="rbSlots" class="rb-slots">
+        <g data-for="wheels"><circle cx="-50" cy="-28" r="28"/><circle cx="50" cy="-28" r="28"/></g>
+        <rect data-for="body" x="-74" y="-170" width="148" height="114" rx="20"/>
+        <rect data-for="head" x="-64" y="-268" width="128" height="94" rx="26"/>
+        <rect data-for="armL" x="-98" y="-160" width="24" height="90" rx="12"/>
+        <rect data-for="armR" x="74" y="-160" width="24" height="90" rx="12"/>
       </g>
-      <text x="500" y="350" text-anchor="middle" fill="var(--mute)" font-family="Onest,sans-serif" font-size="15" font-weight="600">Части</text>
-      <g class="part" data-id="wheels" data-sx="390" data-sy="270" data-tx="136" data-ty="234" tabindex="0" role="button" aria-label="Колела">
-        <g class="wh"><circle cx="24" cy="24" r="24" fill="#141414"/><circle cx="24" cy="24" r="8" fill="#9a9a92"/><path d="M24 4v40M4 24h40" stroke="#555" stroke-width="3"/></g>
-        <g class="wh" style="transform-origin:104px 24px"><circle cx="104" cy="24" r="24" fill="#141414"/><circle cx="104" cy="24" r="8" fill="#9a9a92"/><path d="M104 4v40M84 24h40" stroke="#555" stroke-width="3"/></g>
+      <g id="rbTray"><rect class="rb-tray" rx="20"/><text class="rb-traylbl">Части</text></g>
+      <g id="rbParts">
+        <g class="rbp" data-id="wheels" data-ox="0" data-oy="-28" tabindex="0" role="button" aria-label="Колела">
+          <rect x="-50" y="-5" width="100" height="10" rx="5" fill="#4a4a46"/>
+          <g class="rbw" data-cx="-50"><circle cx="-50" cy="0" r="27" fill="#26262a" stroke="#d8d5cc" stroke-width="3"/><circle cx="-50" cy="0" r="12" fill="#f5a400"/><path d="M-50 -22 V22 M-72 0 H-28" stroke="#8d8a82" stroke-width="4" stroke-linecap="round"/><circle cx="-50" cy="0" r="5" fill="#26262a"/></g>
+          <g class="rbw" data-cx="50"><circle cx="50" cy="0" r="27" fill="#26262a" stroke="#d8d5cc" stroke-width="3"/><circle cx="50" cy="0" r="12" fill="#f5a400"/><path d="M50 -22 V22 M28 0 H72" stroke="#8d8a82" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="0" r="5" fill="#26262a"/></g>
+        </g>
+        <g class="rbp" data-id="body" data-ox="0" data-oy="-56" tabindex="0" role="button" aria-label="Тяло">
+          <rect x="-72" y="-112" width="144" height="110" rx="20" fill="url(#rbBody)" stroke="#1a1a1a" stroke-width="4"/>
+          <rect x="-48" y="-92" width="96" height="40" rx="10" fill="#1a1a1a"/>
+          <circle class="rbled" cx="-28" cy="-72" r="7" fill="#3be08a"/>
+          <rect x="-12" y="-77" width="44" height="10" rx="5" fill="#f5a400"/>
+          <circle cx="-22" cy="-26" r="9" fill="#fff" stroke="#1a1a1a" stroke-width="3"/><circle cx="8" cy="-26" r="9" fill="#ff5c7a" stroke="#1a1a1a" stroke-width="3"/><circle cx="38" cy="-26" r="9" fill="#38c6ff" stroke="#1a1a1a" stroke-width="3"/>
+        </g>
+        <g class="rbp" data-id="head" data-ox="0" data-oy="-172" tabindex="0" role="button" aria-label="Глава">
+          <g class="rbhead">
+          <path d="M0 -92 V-120" stroke="#8d8a82" stroke-width="6" stroke-linecap="round"/>
+          <circle class="rbant" cx="0" cy="-126" r="10" fill="#ff5c7a" stroke="#1a1a1a" stroke-width="3"/>
+          <rect x="-16" y="-8" width="32" height="12" rx="4" fill="#4a4a46"/>
+          <rect x="-62" y="-94" width="124" height="90" rx="26" fill="url(#rbHead)" stroke="#1a1a1a" stroke-width="4"/>
+          <rect x="-46" y="-76" width="92" height="50" rx="18" fill="#1a1a1a"/>
+          <g class="rbeyes"><circle cx="-20" cy="-51" r="10" fill="url(#rbEye)"/><circle cx="20" cy="-51" r="10" fill="url(#rbEye)"/><circle cx="-16" cy="-55" r="3" fill="#fff"/><circle cx="24" cy="-55" r="3" fill="#fff"/></g>
+          <path class="rbmouth" d="M-12 -16 Q0 -10 12 -16" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0"/>
+          <circle cx="-70" cy="-50" r="8" fill="#4a4a46"/><circle cx="70" cy="-50" r="8" fill="#4a4a46"/>
+          </g>
+        </g>
+        <g class="rbp" data-id="armL" data-ox="-86" data-oy="-154" tabindex="0" role="button" aria-label="Лява ръка">
+          <g class="rbarm"><rect x="-11" y="-4" width="22" height="78" rx="11" fill="url(#rbHead)" stroke="#1a1a1a" stroke-width="4"/><circle cx="0" cy="80" r="13" fill="#f5a400" stroke="#1a1a1a" stroke-width="4"/><circle cx="0" cy="0" r="7" fill="#4a4a46"/></g>
+        </g>
+        <g class="rbp" data-id="armR" data-ox="86" data-oy="-154" tabindex="0" role="button" aria-label="Дясна ръка">
+          <g class="rbarm"><rect x="-11" y="-4" width="22" height="78" rx="11" fill="url(#rbHead)" stroke="#1a1a1a" stroke-width="4"/><circle cx="0" cy="80" r="13" fill="#f5a400" stroke="#1a1a1a" stroke-width="4"/><circle cx="0" cy="0" r="7" fill="#4a4a46"/></g>
+        </g>
       </g>
-      <g class="part" data-id="body" data-sx="420" data-sy="140" data-tx="130" data-ty="128" tabindex="0" role="button" aria-label="Тяло">
-        <rect width="140" height="100" rx="14" fill="#f5a400"/><rect x="24" y="22" width="92" height="34" rx="8" fill="#141414"/>
-        <circle class="led" cx="44" cy="39" r="6" fill="#3be08a"/><rect x="60" y="34" width="44" height="10" rx="5" fill="#f5a400"/><circle cx="70" cy="78" r="9" fill="#fff"/>
-      </g>
-      <g class="part" data-id="head" data-sx="430" data-sy="40" data-tx="140" data-ty="40" tabindex="0" role="button" aria-label="Глава">
-        <path d="M60 0v-18" stroke="#141414" stroke-width="5"/><circle cx="60" cy="-22" r="8" fill="#ff4f6d"/>
-        <rect width="120" height="80" rx="18" fill="#fff" stroke="#141414" stroke-width="4"/>
-        <rect x="16" y="18" width="88" height="42" rx="14" fill="#141414"/>
-        <g class="eyes2"><circle cx="42" cy="39" r="8" fill="#f5a400"/><circle cx="78" cy="39" r="8" fill="#f5a400"/></g>
-      </g>
-      <g class="part" data-id="armL" data-sx="590" data-sy="60" data-tx="100" data-ty="138" tabindex="0" role="button" aria-label="Лява ръка">
-        <rect width="26" height="80" rx="13" fill="#fff" stroke="#141414" stroke-width="4"/>
-      </g>
-      <g class="part" data-id="armR" data-sx="590" data-sy="200" data-tx="274" data-ty="138" tabindex="0" role="button" aria-label="Дясна ръка">
-        <g class="wave"><rect width="26" height="80" rx="13" fill="#fff" stroke="#141414" stroke-width="4"/></g>
-      </g>
+      <circle id="rbClick" r="10" fill="none" stroke="#f5a400" stroke-width="4" opacity="0"/>
     </svg>
-    <div class="rb-bar"><p class="rb-msg" aria-live="polite">Хванете част и я пуснете на мястото ѝ.</p><div><button type="button" class="btn b3" data-rb-auto>Сглоби вместо мен</button> <button type="button" class="btn b3" data-rb-reset>Отначало</button></div></div>
+    <div class="rb-bar"><p class="rb-msg" aria-live="polite">Хванете част от кутията и я пуснете на мястото ѝ.</p><div class="rb-btns"><button type="button" class="btn b3" data-rb-auto>Сглоби вместо мен</button><button type="button" class="btn b3" data-rb-reset>Отначало</button></div></div>
   </div>
   <div class="cta"><a class="btn b2" href="#contact" data-goal="kid">Запиши дете на Lego роботика</a></div>
 </div></section>
@@ -1055,9 +1063,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <a href="https://www.ussxcreative.com/" class="d3"><h3>USSX Kreativ</h3><p>Тухли и стенни панели от рециклиран текстил.</p></a>
   </div>
   <div class="nums" style="color:var(--ink)">
-    <div style="border-color:var(--line)"><b style="color:var(--blue)">12+</b><span style="color:var(--mute)">години полеви опит</span></div>
-    <div style="border-color:var(--line)"><b style="color:var(--blue)">4</b><span style="color:var(--mute)">учебни центъра в България</span></div>
-    <div style="border-color:var(--line)"><b style="color:var(--blue)">5000+</b><span style="color:var(--mute)">обучени техници</span></div>
+    <div style="border-color:var(--line)"><b style="color:var(--ink)">12+</b><span style="color:var(--mute)">години полеви опит</span></div>
+    <div style="border-color:var(--line)"><b style="color:var(--ink)">4</b><span style="color:var(--mute)">учебни центъра в България</span></div>
+    <div style="border-color:var(--line)"><b style="color:var(--ink)">5000+</b><span style="color:var(--mute)">обучени техници</span></div>
   </div>
   <div class="src" style="color:var(--mute)">Данни на USS X Academy, ussxacademy.bg</div>
   <div class="partner" style="margin-top:32px">
@@ -1211,7 +1219,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <!-- общ призив в края на страниците -->
 <section class="band endcta" id="endcta"><div class="in">
-  <h2>Имате въпрос или искате да запишете дете?</h2>
+  <h2>Имате въпрос или искате да се запишете?</h2>
   <div class="cta" style="margin:0"><a class="btn b2" href="#contact" data-goal="kid">Запиши се</a><a class="btn b3" href="tel:+359878881815">0878 881 815</a></div>
 </div></section>
 
@@ -1353,11 +1361,23 @@ function route(){
   document.querySelectorAll('[data-page]').forEach(e=>e.hidden=e.dataset.page!==p);
   navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
   $('endcta').hidden=p==='contact';
+  /* бутоните за записване следват страницата */
+  const c={stem:['Запиши дете','kid'],solar:['Запази място','course']}[p]||['Запиши се',''];
+  document.querySelectorAll('.hcta,.mbar .b2,#endcta .b2').forEach(b=>{b.textContent=c[0];b.dataset.goal=c[1]});
   document.title='USSX · '+names[p];
   $('nav').classList.remove('open'); $('burger').setAttribute('aria-expanded','false');
-  if(sub) $('quizsec').scrollIntoView(); else window.scrollTo(0,0);
+  const st=history.state, y=st&&typeof st.y==='number'?st.y:null;
+  window.__routeY=y;
+  if(y!==null){window.scrollTo(0,y);setTimeout(()=>window.scrollTo(0,y),120)}
+  else if(sub) $('quizsec').scrollIntoView(); else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
+/* назад (бутон или плъзгане) връща на същото място: пазим позицията във всеки запис на историята */
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+let svT=0;const saveY=()=>{try{history.replaceState({y:Math.round(scrollY)},'')}catch(e){}};
+addEventListener('scroll',()=>{clearTimeout(svT);svT=setTimeout(saveY,150)},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)saveY()},true);
+addEventListener('pagehide',saveY);
 
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-goal]'); if(!a) return;
@@ -1436,6 +1456,7 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/lenis.min.js" defer></script>
 <script src="js/scene.js" defer></script>
+<script src="js/robot.js" defer></script>
 <script src="js/app8.js" defer></script>
 </body>
 </html>
