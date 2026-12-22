@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>USSX нов сайт демо</title>
-<meta name="claude:search" content="Демо на нов многостраничен сайт в светъл стил със снимки за STEM и соларно ателие: начало, STEM кръжоци за деца, соларни обучения и услуги, креативно инженерство, за нас, галерия, въпроси, контакти и правни страници. Посетителят минава през менюто между страниците, разглежда курсове с примерни цени и графици и записва дете или се записва за курс през форма в три стъпки. Бял фон с ярко синьо и слънчево жълто, рисувани илюстрации.">
+<meta name="claude:search" content="Демо на нов многостраничен сайт за STEM и соларно ателие: начало, STEM кръжоци за деца, соларни обучения и услуги, креативно инженерство, за нас, галерия, въпроси, контакти и правни страници. Посетителят минава през менюто между страниците, разглежда курсове с примерни цени и графици и записва дете или се записва за курс през форма в три стъпки. Бял фон с ярко синьо и слънчево жълто, рисувани илюстрации.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
@@ -253,7 +253,7 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 .ways a{background:#1f201d}.ways a:hover{background:#2b2c28}
 .groups .left{color:#b87800}
 :root[data-theme=dark] .groups .left{color:var(--sun)}
-.ph{background:var(--bg);border-bottom:1px solid var(--line)}
+.ph{background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 /* снимки */
 .ph-img{position:relative;overflow:hidden;background:#1b1b19}
 .ph-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -277,6 +277,39 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 .brands img{height:28px;width:auto;max-width:110px;object-fit:contain}
 .gal figure .ph-img{aspect-ratio:16/10}
 .ph-img>svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ===== v4 визуали ===== */
+.viz svg{width:100%;height:auto}
+.flow-viz{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,28px);color:var(--ink)}
+.flow-viz{overflow-x:auto}.flow-viz svg{min-width:620px}
+.flow-viz figcaption{color:var(--mute);font-size:15px;margin-top:10px;max-width:70ch}
+.wire{fill:none;stroke:#8a8a80;stroke-width:5;stroke-linecap:round}
+.ray{stroke:#f5a400;stroke-width:3;stroke-dasharray:8 10;fill:none;animation:dash 1.2s linear infinite}
+.dash{stroke-dasharray:8 8;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.spin{animation:spin 12s linear infinite;transform-box:fill-box;transform-origin:center}
+.flow-viz .spin{transform-box:view-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:blink 1.4s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+.glow{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{fill:#ffe29a}}
+.nozzle{animation:noz 2.4s ease-in-out infinite alternate}@keyframes noz{from{transform:translate(150px,0)}to{transform:translate(270px,0)}}
+.layers rect{transform-box:fill-box;transform-origin:center bottom;animation:grow 7.2s ease-out infinite}
+.layers rect:nth-child(2){animation-delay:.9s}.layers rect:nth-child(3){animation-delay:1.8s}.layers rect:nth-child(4){animation-delay:2.7s}.layers rect:nth-child(5){animation-delay:3.6s}.layers rect:nth-child(6){animation-delay:4.5s}
+@keyframes grow{0%{transform:scaleY(0);opacity:0}8%{transform:scaleY(1);opacity:1}90%{opacity:1}100%{opacity:0}}
+.layers rect{animation-fill-mode:both}
+.eyes{animation:eyes 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes eyes{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bot{animation:botb 3s ease-in-out infinite}@keyframes botb{50%{transform:translate(300px,162px)}}
+.pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{transform:scale(1.08)}}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translate(220px,108px)}}
+.phgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.phgrid{grid-template-columns:minmax(0,1fr)}.phgrid .viz{max-width:440px}}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--sun) 22%,transparent);margin-bottom:12px}
+.ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dir .ico{background:rgba(255,255,255,.16)}.d3 .ico,.d1 .ico{background:rgba(20,20,20,.08)}
+.why b{font-size:26px}
+.rv{transition:opacity .6s ease,transform .6s ease}
+.rv.pre{opacity:.15;transform:translateY(18px)}
+@media(prefers-reduced-motion:reduce){.rv.pre{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -399,19 +432,19 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
   <h2>Три направления, едно ателие</h2>
   <p class="lead">STEM кръжоци, 3D печат, соларни решения и зелени технологии.</p>
   <div class="dirs">
-    <a class="dir d1" href="#stem"><h3>STEM кръжоци за деца</h3><p>Роботика, 3D печат, програмиране и инженерство с Infento за деца от 5 до 12 години.</p><span class="go">Към кръжоците →</span></a>
-    <a class="dir d2" href="#solar"><h3>Соларни решения и обучения</h3><p>Монтаж на фотоволтаици за домове и бизнес, консултации, оглед, проектиране и курсове за соларни специалисти.</p><span class="go">Към соларните →</span></a>
-    <a class="dir d3" href="#creative"><h3>Креативно инженерство</h3><p>3D печат по заявка, моделиране, прототипи, водородни системи и подкрепа за младежки стартъпи.</p><span class="go">Към проектите →</span></a>
+    <a class="dir d1" href="#stem"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><h3>STEM кръжоци за деца</h3><p>Роботика, 3D печат, програмиране и инженерство с Infento за деца от 5 до 12 години.</p><span class="go">Към кръжоците →</span></a>
+    <a class="dir d2" href="#solar"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Соларни решения и обучения</h3><p>Монтаж на фотоволтаици за домове и бизнес, консултации, оглед, проектиране и курсове за соларни специалисти.</p><span class="go">Към соларните →</span></a>
+    <a class="dir d3" href="#creative"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 2z"/></svg></span><h3>Креативно инженерство</h3><p>3D печат по заявка, моделиране, прототипи, водородни системи и подкрепа за младежки стартъпи.</p><span class="go">Към проектите →</span></a>
   </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
   <h2>Учим с реални неща, не с презентации.</h2>
   <div class="why">
-    <div><b>8 × 90</b><h3>Занятия, не лекции</h3><p>Всеки курс е 8 занятия по 90 минути с ръце на работа.</p></div>
-    <div><b>10</b><h3>Малки групи</h3><p>До 10 деца в група, за да стигне време за всяко.</p></div>
-    <div><b>3 + 3</b><h3>Онлайн и практика</h3><p>Соларният курс е 3 вечери онлайн и 3 дни с реално оборудване.</p></div>
-    <div><b>0 €</b><h3>Регистрация</h3><p>Записването е безплатно, плащането е на място.</p></div>
+    <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>8 × 90</b><h3>Занятия, не лекции</h3><p>Всеки курс е 8 занятия по 90 минути с ръце на работа.</p></div>
+    <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3.3 4 1.9 4.5 4.5"/></svg></span><b>10</b><h3>Малки групи</h3><p>До 10 деца в група, за да стигне време за всяко.</p></div>
+    <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><b>3 + 3</b><h3>Онлайн и практика</h3><p>Соларният курс е 3 вечери онлайн и 3 дни с реално оборудване.</p></div>
+    <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><b>0 €</b><h3>Регистрация</h3><p>Записването е безплатно, плащането е на място.</p></div>
   </div>
 </div></section>
 
@@ -436,6 +469,53 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 </div></section>
 
 <section class="band"><div class="in">
+  <h2>Как работи една соларна система.</h2>
+  <figure class="viz flow-viz" aria-label="Пътят на енергията: слънце, панели, инвертор, дом и мрежа">
+<svg viewBox="0 0 960 340" role="img">
+ <defs><linearGradient id="pvg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#14161b"/></linearGradient></defs>
+ <g class="spin" style="transform-origin:90px 90px">
+  <g stroke="#f5a400" stroke-width="6" stroke-linecap="round"><path d="M90 22v18M90 140v18M22 90h18M140 90h18M42 42l13 13M125 125l13 13M42 138l13-13M125 55l13-13"/></g>
+ </g>
+ <circle cx="90" cy="90" r="34" fill="#f5a400"/>
+ <path class="ray" d="M120 115 L235 175" /><path class="ray" d="M105 125 L205 200" style="animation-delay:.4s"/>
+ <g transform="translate(180 160)">
+  <path d="M0 70 L90 20 L170 55 L80 110Z" fill="url(#pvg2)" stroke="#fff" stroke-width="3"/>
+  <g stroke="#6b7385" stroke-width="2"><path d="M30 53 L110 88M60 37 L140 72M23 78 L113 28M53 93 L143 43"/></g>
+  <path d="M85 108 V150 M60 150 H110" stroke="#8a8a80" stroke-width="5"/>
+ </g>
+ <path id="dc2" class="wire" d="M330 230 C380 230 390 205 440 205"/>
+ <g transform="translate(440 160)">
+  <rect width="96" height="100" rx="12" fill="#1b1b19"/><rect x="14" y="16" width="68" height="28" rx="5" fill="#2f2f2b"/>
+  <text x="48" y="36" text-anchor="middle" fill="#f5a400" font-size="14" font-weight="700">DC→AC</text>
+  <circle cx="30" cy="72" r="6" fill="#3be08a" class="blink"/><circle cx="66" cy="72" r="6" fill="#f5a400"/>
+ </g>
+ <path id="ac2" class="wire" d="M536 210 C590 210 600 220 650 220"/>
+ <g transform="translate(650 120)">
+  <path d="M0 70 L70 15 L140 70Z" fill="#1b1b19"/><rect x="12" y="68" width="116" height="92" fill="#fff" stroke="#1b1b19" stroke-width="3"/>
+  <rect x="30" y="90" width="30" height="26" fill="#f5a400" class="glow"/><rect x="80" y="90" width="30" height="26" fill="#f5a400" class="glow" style="animation-delay:.8s"/>
+  <rect x="58" y="125" width="24" height="35" fill="#1b1b19"/>
+ </g>
+ <path id="ex2" class="wire" d="M790 220 C830 220 840 200 870 200"/>
+ <g transform="translate(860 110)" stroke="#1b1b19" stroke-width="4" fill="none"><path d="M30 0 L10 150 M30 0 L50 150 M14 120 H46 M18 80 H42 M22 40 H38 M0 20 H60"/></g>
+ <circle r="7" fill="#f5a400"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#dc2"/></animateMotion></circle>
+ <circle r="7" fill="#3a8bff"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ac2"/></animateMotion></circle>
+ <circle r="7" fill="#3a8bff"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite"><mpath href="#ex2"/></animateMotion></circle>
+ <g font-family="Onest,sans-serif" font-size="15" font-weight="700" fill="currentColor">
+  <text x="90" y="190" text-anchor="middle">Слънце</text>
+  <text x="270" y="330" text-anchor="middle">Панели</text>
+  <text x="385" y="255" text-anchor="middle" font-weight="500" font-size="13">постоянен ток</text>
+  <text x="488" y="290" text-anchor="middle">Инвертор</text>
+  <text x="593" y="245" text-anchor="middle" font-weight="500" font-size="13">променлив ток</text>
+  <text x="720" y="305" text-anchor="middle">Дом</text>
+  <text x="890" y="290" text-anchor="middle">Мрежа</text>
+  <text x="830" y="245" text-anchor="middle" font-weight="500" font-size="13">излишък</text>
+ </g>
+</svg>
+<figcaption>Панелите превръщат светлината в постоянен ток, инверторът го прави променлив, домът го ползва, а излишъкът отива в мрежата през двупосочен електромер.</figcaption>
+</figure>
+</div></section>
+
+<section class="band"><div class="in">
   <div class="head"><div><span class="tag">Мнения</span><h2 style="margin-top:12px">Какво казват родители и курсисти <span class="ex">пример</span></h2></div>
   <p class="lead">Тук ще стоят истински мнения. Текстовете са само за да се види разположението.</p></div>
   <div class="revs" data-revs></div>
@@ -446,9 +526,36 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 <div data-page="stem" hidden>
 <section class="ph"><div class="in">
   <div class="crumb"><a href="#home">Начало</a> / STEM кръжоци</div>
+  <div class="phgrid"><div>
   <h1>STEM кръжоци за деца</h1>
   <p class="lead">Децата проектират, сглобяват, програмират, тестват и подобряват свои реални проекти. Обученията съчетават 3D печат, роботика и Infento и развиват пространствено мислене, логика, креативност и техническа култура.</p>
   <div class="cta"><a class="btn b2" href="#contact" data-goal="kid">Запиши дете</a></div>
+  </div><div class="viz printer-viz" aria-label="3D принтер печата обект слой по слой">
+<svg viewBox="0 0 420 360" role="img">
+ <rect x="20" y="300" width="380" height="18" rx="9" fill="#1b1b19" opacity=".12"/>
+ <rect x="60" y="30" width="300" height="270" rx="18" fill="#1b1b19"/>
+ <rect x="78" y="48" width="264" height="214" rx="10" fill="#f4f4f1"/>
+ <rect x="92" y="72" width="236" height="10" rx="5" fill="#1b1b19"/>
+ <g class="nozzle"><rect x="-22" y="62" width="44" height="34" rx="7" fill="#f5a400"/><path d="M-8 96h16l-8 14z" fill="#1b1b19"/></g>
+ <rect x="110" y="246" width="200" height="10" rx="3" fill="#8a8a80"/>
+ <g class="layers">
+  <rect x="150" y="232" width="120" height="14" rx="3" fill="#f5a400"/>
+  <rect x="158" y="218" width="104" height="14" rx="3" fill="#ffb72e"/>
+  <rect x="166" y="204" width="88" height="14" rx="3" fill="#f5a400"/>
+  <rect x="174" y="190" width="72" height="14" rx="3" fill="#ffb72e"/>
+  <rect x="182" y="176" width="56" height="14" rx="3" fill="#f5a400"/>
+  <rect x="190" y="162" width="40" height="14" rx="3" fill="#ffb72e"/>
+ </g>
+ <rect x="84" y="272" width="80" height="12" rx="6" fill="#f5a400"/><circle cx="330" cy="278" r="7" fill="#3be08a" class="blink"/>
+ <g class="bot" transform="translate(300 170)">
+  <path d="M40 0V-16" stroke="#1b1b19" stroke-width="4"/><circle cx="40" cy="-20" r="6" fill="#ff4f6d"/>
+  <rect width="80" height="56" rx="14" fill="#fff" stroke="#1b1b19" stroke-width="3"/>
+  <rect x="12" y="13" width="56" height="28" rx="10" fill="#1b1b19"/>
+  <g class="eyes"><circle cx="30" cy="27" r="6" fill="#f5a400"/><circle cx="50" cy="27" r="6" fill="#f5a400"/></g>
+  <rect x="10" y="62" width="60" height="44" rx="9" fill="#f5a400" stroke="#1b1b19" stroke-width="3"/>
+  <circle cx="22" cy="114" r="10" fill="#1b1b19"/><circle cx="58" cy="114" r="10" fill="#1b1b19"/>
+ </g>
+</svg></div></div>
 </div></section>
 <section class="band"><div class="in">
   <div class="courses" data-courses></div>
@@ -505,7 +612,52 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
   <div class="src">Данни на USS X Academy, ussxacademy.bg</div>
 </div></section>
 <section class="band"><div class="in">
-  <h2>След курса: към реална работа</h2>
+  <h2>Пътят на енергията.</h2>
+  <p class="lead">Това е системата, която ще монтирате на курса.</p>
+  <figure class="viz flow-viz" aria-label="Пътят на енергията: слънце, панели, инвертор, дом и мрежа">
+<svg viewBox="0 0 960 340" role="img">
+ <defs><linearGradient id="pvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#14161b"/></linearGradient></defs>
+ <g class="spin" style="transform-origin:90px 90px">
+  <g stroke="#f5a400" stroke-width="6" stroke-linecap="round"><path d="M90 22v18M90 140v18M22 90h18M140 90h18M42 42l13 13M125 125l13 13M42 138l13-13M125 55l13-13"/></g>
+ </g>
+ <circle cx="90" cy="90" r="34" fill="#f5a400"/>
+ <path class="ray" d="M120 115 L235 175" /><path class="ray" d="M105 125 L205 200" style="animation-delay:.4s"/>
+ <g transform="translate(180 160)">
+  <path d="M0 70 L90 20 L170 55 L80 110Z" fill="url(#pvg)" stroke="#fff" stroke-width="3"/>
+  <g stroke="#6b7385" stroke-width="2"><path d="M30 53 L110 88M60 37 L140 72M23 78 L113 28M53 93 L143 43"/></g>
+  <path d="M85 108 V150 M60 150 H110" stroke="#8a8a80" stroke-width="5"/>
+ </g>
+ <path id="dc" class="wire" d="M330 230 C380 230 390 205 440 205"/>
+ <g transform="translate(440 160)">
+  <rect width="96" height="100" rx="12" fill="#1b1b19"/><rect x="14" y="16" width="68" height="28" rx="5" fill="#2f2f2b"/>
+  <text x="48" y="36" text-anchor="middle" fill="#f5a400" font-size="14" font-weight="700">DC→AC</text>
+  <circle cx="30" cy="72" r="6" fill="#3be08a" class="blink"/><circle cx="66" cy="72" r="6" fill="#f5a400"/>
+ </g>
+ <path id="ac" class="wire" d="M536 210 C590 210 600 220 650 220"/>
+ <g transform="translate(650 120)">
+  <path d="M0 70 L70 15 L140 70Z" fill="#1b1b19"/><rect x="12" y="68" width="116" height="92" fill="#fff" stroke="#1b1b19" stroke-width="3"/>
+  <rect x="30" y="90" width="30" height="26" fill="#f5a400" class="glow"/><rect x="80" y="90" width="30" height="26" fill="#f5a400" class="glow" style="animation-delay:.8s"/>
+  <rect x="58" y="125" width="24" height="35" fill="#1b1b19"/>
+ </g>
+ <path id="ex" class="wire" d="M790 220 C830 220 840 200 870 200"/>
+ <g transform="translate(860 110)" stroke="#1b1b19" stroke-width="4" fill="none"><path d="M30 0 L10 150 M30 0 L50 150 M14 120 H46 M18 80 H42 M22 40 H38 M0 20 H60"/></g>
+ <circle r="7" fill="#f5a400"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#dc"/></animateMotion></circle>
+ <circle r="7" fill="#3a8bff"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ac"/></animateMotion></circle>
+ <circle r="7" fill="#3a8bff"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite"><mpath href="#ex"/></animateMotion></circle>
+ <g font-family="Onest,sans-serif" font-size="15" font-weight="700" fill="currentColor">
+  <text x="90" y="190" text-anchor="middle">Слънце</text>
+  <text x="270" y="330" text-anchor="middle">Панели</text>
+  <text x="385" y="255" text-anchor="middle" font-weight="500" font-size="13">постоянен ток</text>
+  <text x="488" y="290" text-anchor="middle">Инвертор</text>
+  <text x="593" y="245" text-anchor="middle" font-weight="500" font-size="13">променлив ток</text>
+  <text x="720" y="305" text-anchor="middle">Дом</text>
+  <text x="890" y="290" text-anchor="middle">Мрежа</text>
+  <text x="830" y="245" text-anchor="middle" font-weight="500" font-size="13">излишък</text>
+ </g>
+</svg>
+<figcaption>Панелите превръщат светлината в постоянен ток, инверторът го прави променлив, домът го ползва, а излишъкът отива в мрежата през двупосочен електромер.</figcaption>
+</figure>
+  <h2 style="margin-top:56px">След курса: към реална работа</h2>
   <ol class="steps" style="--n:3">
     <li><b>Качвате CV</b><span>Избирате ЕРП дружества и/или соларни фирми.</span></li>
     <li><b>Изпращаме кандидатурата</b><span>След ваше потвърждение. Всеки работодател решава сам.</span></li>
@@ -546,9 +698,27 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 <div data-page="creative" hidden>
 <section class="ph ink"><div class="in">
   <div class="crumb"><a href="#home">Начало</a> / Креативно инженерство</div>
+  <div class="phgrid"><div>
   <h1>Креативно инженерство</h1>
   <p class="lead">От идея до реален прототип. 3D моделиране, 3D печат, прототипиране и практическа изработка за ученици, преподаватели, предприемачи и бизнеси.</p>
   <div class="cta"><a class="btn b1" href="#contact" data-goal="print">Заяви проект</a><a class="btn b3" href="#contact" data-goal="print">Попитай за прототип</a></div>
+  </div><div class="viz proto-viz" aria-label="Идея, 3D модел и готов прототип">
+<svg viewBox="0 0 420 300" role="img">
+ <g transform="translate(60 120)">
+  <circle r="46" fill="#f5a400" class="pulse"/><path d="M-14 30h28v14h-28z" fill="#fff"/>
+  <path d="M-12 8 0 -14 12 8" stroke="#141414" stroke-width="4" fill="none"/>
+ </g>
+ <path class="dash" d="M115 120 H170" stroke="#f5a400" stroke-width="4"/>
+ <g transform="translate(220 120)" class="bob">
+  <path d="M0 -50 43 -25 0 0 -43 -25Z" fill="#f5a400"/><path d="M-43 -25 0 0 0 50 -43 25Z" fill="#c98500"/><path d="M43 -25 0 0 0 50 43 25Z" fill="#ffd27a"/>
+  <path d="M0 -50 43 -25 43 25 0 50 -43 25 -43 -25Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>
+ </g>
+ <path class="dash" d="M270 120 H320" stroke="#f5a400" stroke-width="4"/>
+ <g transform="translate(365 120)"><g class="spin"><path d="M0-40l8 0 3 10 9 4 9-6 6 6-6 9 4 9 10 3v8l-10 3-4 9 6 9-6 6-9-6-9 4-3 10h-8l-3-10-9-4-9 6-6-6 6-9-4-9-10-3v-8l10-3 4-9-6-9 6-6 9 6 9-4z" transform="translate(-4 0)" fill="#fff"/><circle r="12" fill="#141414"/></g></g>
+ <g font-family="Onest,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">
+  <text x="60" y="200">Идея</text><text x="220" y="200">3D модел</text><text x="365" y="200">Прототип</text>
+ </g>
+</svg></div></div>
 </div></section>
 <section class="band"><div class="in">
   <div class="cgrid" style="margin-top:0">
@@ -885,6 +1055,12 @@ $('ckMin').addEventListener('click',()=>setCk('min'));
 $('cookieOpen').addEventListener('click',()=>{$('cookie').hidden=false});
 
 show(0); route();
+const rvs=document.querySelectorAll('.why>div,.dir,.course,.rev,.steps li,.cgrid>div,.team figure,.gal figure,.viz');
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+  rvs.forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('rv','pre');io.observe(el)}});
+  addEventListener('hashchange',()=>setTimeout(()=>document.querySelectorAll('.rv.pre').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.remove('pre')}),50));
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
