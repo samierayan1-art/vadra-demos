@@ -424,16 +424,16 @@ html[data-skin=b] .flow-viz .wire{stroke:#6d6a62}
 html[data-skin=b] .flow-viz g[stroke="#1b1b19"]{stroke:#d8d4ca}
 html[data-skin=b] .ex{color:#ff8a5c}
 /* превключвател */
-.skinsw{position:fixed;left:16px;bottom:16px;z-index:45;background:#0a0a0a;color:#fff;border-radius:14px;padding:6px;display:flex;gap:4px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);font:600 14px Onest,sans-serif}
+.skinsw{display:inline-flex;gap:4px;align-items:center;background:#0a0a0a;border-radius:12px;padding:4px;margin:6px 0 0 12px;vertical-align:middle;font:600 14px Onest,sans-serif}
 .skinsw span{padding:0 8px;color:#bdbdb6}
 .skinsw button{min-height:40px;min-width:44px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:#fff;font:700 14px Onest,sans-serif;cursor:pointer}
 .skinsw button[aria-pressed=true]{background:#fff;color:#0a0a0a}
-@media(max-width:600px){.skinsw{bottom:84px;left:10px;padding:4px}.skinsw button{min-height:36px;padding:0 8px;font-size:13px}.skinsw span{display:none}}
+
 html[data-skin=c] .quizband .tag{color:#bdbdb6!important}
 </style>
 </head>
 <body>
-<div style="background:#f5a400;color:#141414;text-align:center;font:600 14px/1.4 Onest,system-ui,sans-serif;padding:8px 16px">Демо на нов сайт за USSX, изготвено от <a href="https://vadra.bg" style="color:inherit">Vadra</a>. Етикетите „пример“ са примерно съдържание.</div>
+<div style="background:#f5a400;color:#141414;text-align:center;font:600 14px/1.4 Onest,system-ui,sans-serif;padding:8px 16px">Демо на нов сайт за USSX, изготвено от <a href="https://vadra.bg" style="color:inherit">Vadra</a>. Етикетите „пример“ са примерно съдържание.<div class="skinsw" role="group" aria-label="Изберете визия"><span>Визия:</span><button type="button" data-skin="a" title="Чисто бяла">А · Бяла</button><button type="button" data-skin="b" title="Тъмна">Б · Тъмна</button><button type="button" data-skin="c" title="Топла">В · Топла</button></div></div>
 
 <div class="strip"><div class="in">
   <a href="https://ussxsolar.com/">USSX Solar</a>
@@ -1023,7 +1023,7 @@ html[data-skin=c] .quizband .tag{color:#bdbdb6!important}
   <div class="legal"><span>© 2026 USSX</span><a href="#privacy">Поверителност</a><a href="#terms">Общи условия</a><a href="#cookies">Бисквитки</a><span>Личните данни се обработват съгласно GDPR (Регламент ЕС 2016/679) и ЗЗЛД.</span></div>
 </div></footer>
 
-<div class="skinsw" role="group" aria-label="Изберете визия"><span>Визия:</span><button type="button" data-skin="a" title="Чисто бяла">А · Бяла</button><button type="button" data-skin="b" title="Тъмна">Б · Тъмна</button><button type="button" data-skin="c" title="Топла">В · Топла</button></div>
+
 <div class="mbar"><a class="btn b2" href="#contact" data-goal="kid">Запиши дете</a><a class="btn b1" href="tel:+359878881815">Обади се</a></div>
 
 <div class="cookie" id="cookie" hidden role="dialog" aria-label="Бисквитки">
