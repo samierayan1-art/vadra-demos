@@ -278,6 +278,67 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 .gal figure .ph-img{aspect-ratio:16/10}
 .ph-img>svg{position:absolute;inset:0;width:100%;height:100%}
 
+/* ===== v5 ===== */
+.hero2{padding-top:clamp(28px,4vw,56px)}
+.hero2 h1{margin:16px 0 10px;max-width:16ch}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 20px}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.path{position:relative;display:block;min-height:clamp(300px,34vw,440px);border-radius:20px;overflow:hidden;background:#1b1b19;color:#fff;text-decoration:none}
+.path img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.path:hover img{transform:scale(1.04)}
+.path::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.82))}
+.pbody{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(18px,2.5vw,28px);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pbody b{font:800 clamp(24px,2.6vw,32px)/1.1 Manrope,sans-serif;letter-spacing:-.02em}
+.pbody>span:not(.btn){color:#e8e8e2;max-width:44ch}
+.pk{font-weight:700;color:var(--sun)!important}
+.pbody .btn{margin-top:10px}
+.trust a{font-weight:700}
+.quizband{background:var(--ink);color:var(--bg)}
+.quizband .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.quizband .tag{color:#141414!important;background:var(--sun)}
+.qgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.quiz{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,30px)}
+.qstep{font-size:14px;color:var(--mute);font-weight:700}
+.quiz h3{font-size:22px;margin:6px 0 16px}
+.qopts{display:grid;gap:10px}
+.qopts button{min-height:56px;text-align:start;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Onest,sans-serif;cursor:pointer}
+.qopts button:hover{border-color:var(--ink)}
+.qres .btn{margin:14px 10px 0 0}
+.qback{background:none;border:0;color:var(--mute);font:600 15px Onest,sans-serif;cursor:pointer;padding:10px 0;margin-top:10px}
+.shero{position:relative;background:#141414;color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px);overflow:hidden}
+.shero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.shero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,.92) 30%,rgba(20,20,20,.55))}
+.shero .in{position:relative}.shero .lead{color:#e1e1da}.shero .crumb{color:#c9c9c0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 0}
+.chips li{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.plist{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(0,0,0,.18);font-size:15px}
+.sm{display:block;margin-top:12px;font-weight:700;font-size:15px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.fit{grid-template-columns:minmax(0,1fr)}}
+.ticks.dark li::before{border-color:#c98500}
+.days{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:1000px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.days{grid-template-columns:minmax(0,1fr)}}
+.days li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;border-top:5px solid #8a8a80}
+.days li.pr{border-top-color:var(--sun)}
+.dn{font:800 20px Manrope,sans-serif}.dm{font-size:13px;font-weight:700;color:var(--mute)}
+.days li>span:last-child{color:var(--mute);font-size:15px}
+.note{color:var(--mute);margin-top:14px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:760px){.prices{grid-template-columns:minmax(0,1fr)}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:2px}
+.pc b{font:800 clamp(34px,4vw,44px) Manrope,sans-serif;letter-spacing:-.02em}
+.pc small{color:var(--mute);font-size:14px}
+.pc.hi{background:var(--sun);border-color:var(--sun);color:#141414}.pc.hi small{color:#3b3000}
+.cityf{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.cityf button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Onest,sans-serif;cursor:pointer}
+.cityf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sgroups{display:grid;gap:8px}
+.sg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.sg b{font-size:17px}.sg small{display:block;color:var(--mute);font-size:14px}
+.sg .btn{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:560px){.sg{grid-template-columns:minmax(0,1fr) auto}.sg>span:nth-child(2){grid-column:1}}
+#grpF{margin-top:6px}
 /* ===== v4 визуали ===== */
 .viz svg{width:100%;height:auto}
 .flow-viz{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,28px);color:var(--ink)}
@@ -344,87 +405,24 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 
 <!-- ============ НАЧАЛО ============ -->
 <div data-page="home">
-<section class="band hero"><div class="in">
-  <div>
-    <span class="tag">STEM, соларни технологии и 3D изработка в Пловдив</span>
-    <h1 style="margin-top:16px">Създавай. Програмирай. Изобретявай.</h1>
-    <p class="lead">Реални технологии за деца, които не спират да питат „защо“. Кръжоци по 3D печат, роботика и Infento, курс за монтажник на фотоволтаици и прототипи по ваша идея.</p>
-    <div class="cta">
-      <a class="btn b1" href="#stem">Разгледай курсовете</a>
-      <a class="btn b3" href="#contact" data-goal="kid">Свържи се с нас</a>
-    </div>
-    <div class="trust">
-      <span><b>Регистрацията е безплатна</b>, плащането е на място</span>
-      <span><b>До 10 деца</b> в група</span>
-      <span>Пловдив · Варна · Габрово</span>
-    </div>
+<section class="band hero2"><div class="in">
+  <span class="tag">STEM кръжоци, соларни обучения и 3D изработка · Пловдив, Варна, Габрово</span>
+  <h1>Създавай. Програмирай. Изобретявай.</h1>
+  <p class="lead">Учим с реални уреди, не с презентации: децата правят свои проекти, а възрастните се учат да монтират соларни системи.</p>
+  <div class="paths">
+    <a class="path" href="#stem">
+      <img src="https://www.uss-x.bg/images/stem/3d-pechat-modelirane.png" alt="Дете проектира модел за 3D печат" onerror="this.remove()">
+      <span class="pbody"><span class="pk">За деца от 5 до 12 години</span><b>STEM кръжоци</b><span>3D печат, Lego роботика и Infento. 8 занятия по 90 минути, до 10 деца.</span><span class="btn b1">Избери кръжок</span></span>
+    </a>
+    <a class="path" href="#solar">
+      <img src="https://www.ussxacademy.bg/images/solar/solar-installation-02.jpg" alt="Монтаж на фотоволтаични панели" onerror="this.remove()">
+      <span class="pbody"><span class="pk">За възрастни, и без опит</span><b>Курс за монтажник на фотоволтаици</b><span>6 дни: 3 вечери онлайн и 3 дни практика. Следваща група на 22 февруари.</span><span class="btn b1">Виж курса · от 470 €</span></span>
+    </a>
   </div>
-  <div class="art">
-    <div class="ph-img"><img src="https://www.uss-x.bg/images/stem/3d-pechat-modelirane.png" alt="Дете проектира модел за 3D печат" onerror="this.remove()"><svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4bff"/><stop offset="1" stop-color="#1230d8"/></linearGradient>
-        <linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5cff"/><stop offset="1" stop-color="#0b1a8a"/></linearGradient>
-        <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#f0b800"/></linearGradient>
-      </defs>
-      <rect width="600" height="500" fill="url(#sky)"/>
-      <circle cx="470" cy="110" r="120" fill="#ffcf1f" opacity=".14"/>
-      <circle cx="470" cy="110" r="78" fill="#ffcf1f" opacity=".25"/>
-      <circle cx="470" cy="110" r="52" fill="#ffcf1f"/>
-      <path d="M0 330 Q150 290 300 320 T600 300 V500H0Z" fill="#0f27b8" opacity=".7"/>
-      <!-- solar panel -->
-      <g transform="translate(300 150)">
-        <path d="M30 150 L80 230 M200 120 L230 220" stroke="#0b1020" stroke-width="8" stroke-linecap="round"/>
-        <path d="M0 140 L170 70 L270 120 L100 200Z" fill="url(#pv)" stroke="#dfe4ff" stroke-width="4"/>
-        <g stroke="#8ea0ff" stroke-width="2" opacity=".8">
-          <path d="M42 123 L142 173 M85 105 L185 155 M127 88 L227 138"/>
-          <path d="M57 166 L227 96 M34 153 L204 83 M80 179 L250 109"/>
-        </g>
-        <path d="M170 70 L270 120 L262 126 L163 76Z" fill="#fff" opacity=".35"/>
-      </g>
-      <!-- desk -->
-      <rect x="0" y="380" width="600" height="120" fill="url(#desk)"/>
-      <rect x="0" y="372" width="600" height="14" fill="#fff2b0"/>
-      <ellipse cx="160" cy="388" rx="120" ry="10" fill="#0b1020" opacity=".18"/>
-      <ellipse cx="430" cy="392" rx="80" ry="8" fill="#0b1020" opacity=".18"/>
-      <!-- 3D printer -->
-      <g transform="translate(50 170)">
-        <rect x="0" y="0" width="220" height="210" rx="14" fill="#0b1020"/>
-        <rect x="14" y="14" width="192" height="160" rx="8" fill="#e9edff"/>
-        <rect x="14" y="14" width="192" height="40" fill="#cfd7ff"/>
-        <rect x="30" y="40" width="160" height="8" rx="4" fill="#0b1020"/>
-        <g transform="translate(96 32)"><rect width="34" height="28" rx="5" fill="#1736ff"/><path d="M12 28h10l-5 12z" fill="#0b1020"/></g>
-        <!-- printed object -->
-        <path d="M82 160 L138 160 L130 112 L90 112Z" fill="#ffcf1f"/>
-        <path d="M90 112 L130 112 L126 98 L94 98Z" fill="#ffe27a"/>
-        <path d="M110 160 L138 160 L130 112 L110 112Z" fill="#e2a900"/>
-        <rect x="40" y="160" width="140" height="10" rx="3" fill="#8b95c9"/>
-        <rect x="14" y="186" width="70" height="12" rx="6" fill="#ffcf1f"/>
-        <circle cx="190" cy="192" r="7" fill="#3be08a"/>
-      </g>
-      <!-- robot -->
-      <g transform="translate(380 255)">
-        <path d="M44 0 V-22" stroke="#0b1020" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="44" cy="-26" r="8" fill="#ff4f6d"/>
-        <rect x="0" y="0" width="88" height="62" rx="16" fill="#f4f6ff"/>
-        <rect x="44" y="0" width="44" height="62" rx="16" fill="#d8ddf5"/>
-        <rect x="12" y="14" width="64" height="30" rx="12" fill="#0b1020"/>
-        <circle cx="31" cy="29" r="7" fill="#ffcf1f"/><circle cx="57" cy="29" r="7" fill="#ffcf1f"/>
-        <rect x="10" y="68" width="68" height="50" rx="10" fill="#1736ff"/>
-        <rect x="44" y="68" width="34" height="50" rx="10" fill="#0d22b8"/>
-        <rect x="24" y="80" width="40" height="10" rx="5" fill="#ffcf1f"/>
-        <path d="M10 80 Q-14 90 -10 110 M78 80 Q104 70 110 50" stroke="#f4f6ff" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <circle cx="24" cy="128" r="12" fill="#0b1020"/><circle cx="64" cy="128" r="12" fill="#0b1020"/>
-        <circle cx="24" cy="128" r="4" fill="#8b95c9"/><circle cx="64" cy="128" r="4" fill="#8b95c9"/>
-      </g>
-      <!-- labels -->
-      <g font-family="Onest,sans-serif" font-weight="700" font-size="17">
-        <rect x="60" y="410" width="128" height="34" rx="17" fill="#0b1020"/><text x="124" y="432" fill="#fff" text-anchor="middle">3D печат</text>
-        <rect x="372" y="410" width="120" height="34" rx="17" fill="#0b1020"/><text x="432" y="432" fill="#fff" text-anchor="middle">Роботика</text>
-        <rect x="430" y="196" width="150" height="34" rx="17" fill="#fff"/><text x="505" y="218" fill="#0b1020" text-anchor="middle">Фотоволтаици</text>
-      </g>
-    </svg><span class="lbl">STEM кръжоци</span></div>
-    <div class="ph-img"><img src="https://www.ussxacademy.bg/images/solar/solar-installation-02.jpg" alt="Монтаж на фотоволтаични панели" onerror="this.remove()"><span class="lbl">Соларни обучения</span></div>
-    <div class="ph-img"><img src="https://www.uss-x.bg/images/stem/robotika-programirane.png" alt="Роботика и програмиране" onerror="this.remove()"><span class="lbl">Роботика</span></div>
+  <div class="trust">
+    <span><b>Безплатна регистрация</b>, плащане на място</span>
+    <span>С подкрепата на <b>ПГИКН „Акад. Благовест Сендов“</b></span>
+    <a href="#quiz">Не знаете кой курс? Отговорете на 3 въпроса →</a>
   </div>
 </div></section>
 
@@ -438,6 +436,14 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
   </div>
 </div></section>
 
+<section class="band quizband" id="quizsec"><div class="in qgrid">
+  <div>
+    <span class="tag">3 въпроса, 20 секунди</span>
+    <h2 style="margin-top:12px" id="quiz">Кой курс е за вас?</h2>
+    <p class="lead">Отговорете и ще ви покажем подходящия курс и най-близката група.</p>
+  </div>
+  <div class="quiz" id="qz" aria-live="polite"></div>
+</div></section>
 <section class="band" style="padding-top:0"><div class="in">
   <h2>Учим с реални неща, не с презентации.</h2>
   <div class="why">
@@ -578,32 +584,63 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 
 <!-- ============ СОЛАРНИ ============ -->
 <div data-page="solar" hidden>
-<section class="band solar"><div class="in">
+<section class="shero"><img src="https://www.ussxacademy.bg/images/solar/solar-installation-02.jpg" alt="" onerror="this.remove()"><div class="in">
   <div class="crumb"><a href="#home">Начало</a> / Соларни решения и обучения</div>
   <div class="sgrid">
     <div>
-      <h1>Соларни услуги и обучения</h1>
-      <p class="lead">Курс за монтажник на фотоволтаици за 6 дни: 3 вечерни онлайн лекции и 3 дни практика с реално оборудване. Завършвате с подготовка за изпит за удостоверение за професионално обучение.</p>
-      <ul class="ticks">
-        <li>Монтаж на конструкции, хибридни инвертори, термопомпи със соларна система и пускане в действие</li>
-        <li>Работа с реални компоненти и модул за лични соларни системи</li>
-        <li>Обучение на живо с преподавател. Записите остават достъпни за вас</li>
-        <li>Подходящо за начинаещи и техници, за мъже и жени</li>
-      </ul>
+      <span class="tag" style="background:var(--sun)">Курс · USS X Academy</span>
+      <h1 style="margin-top:14px">Станете монтажник на фотоволтаици за 6 дни.</h1>
+      <p class="lead">3 вечерни онлайн лекции и 3 дни практика с реално оборудване в Пловдив, Габрово, Варна или Бургас. Подходящо и без опит.</p>
+      <ul class="chips"><li>6 учебни дни</li><li>Онлайн от 19:00</li><li>3 дни практика</li><li>Удостоверение след изпит</li></ul>
     </div>
-    <div>
-      <div class="next">
-        <h3>Следващ курс</h3>
-        <div>22 февруари · Габрово и Пловдив</div>
-        <div class="price">от 470 €</div>
-        <div style="font-size:15px">цена при ранно записване</div>
-        <div class="split" aria-label="Структура на курса"><div class="on">3 дни онлайн</div><div class="pr">3 дни практика</div></div>
-        <a class="btn b2" style="width:100%;margin-top:12px" href="#contact" data-goal="course">Запази място</a>
-        <p style="font-size:14px;margin:12px 0 0">Не ви е удобна датата? Пишете ни и ще ви кажем кога е следващата група.</p>
-      </div>
-      <div class="alt"><h3>Соларен специалист <span class="ex">пример</span></h3><div style="font-size:15px;color:#dfe4ff">Март 2027 · Варна и Пловдив. Практика с високоволтови индустриални батерии на реално оборудване.</div></div>
+    <div class="next">
+      <h3>Следваща група</h3>
+      <div>22–27 февруари 2027 · Габрово и Пловдив</div>
+      <div class="price">470 €</div>
+      <div style="font-size:15px">ранно записване, за първите 10 записали се · с ДДС</div>
+      <div class="plist"><span>Стандартна цена</span><b>570 €</b><span>Дуо, за двама</span><b>800 €</b></div>
+      <a class="btn b2" style="width:100%;margin-top:14px" href="#contact" data-goal="course">Запази място</a>
+      <a class="sm" href="#groups-solar">Всички дати до октомври 2027 →</a>
     </div>
   </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="fit">
+    <div><h2>За кого е.</h2>
+      <ul class="ticks dark"><li>За начинаещи, които искат нова професия</li><li>За техници и електротехници, които искат да монтират солари</li><li>За мъже и жени</li><li>За хора, които работят: теорията е вечер онлайн, а записите остават за вас</li></ul>
+    </div>
+    <div><h2>Какво получавате.</h2>
+      <ul class="ticks dark"><li>Практика с реално оборудване: конструкции, хибридни инвертори, термопомпи</li><li>Подготовка и изпит седмицата след курса</li><li>Удостоверение за професионално обучение след успешен изпит</li><li>По желание изпращаме CV-то ви до ЕРП дружества и соларни фирми</li><li>Профил в картата на техниците, за да работите и директно с клиенти</li></ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:56px">Програмата по дни.</h2>
+  <ol class="days">
+    <li><span class="dn">Ден 1</span><span class="dm">Онлайн</span><b>Входно ниво и запознаване</b><span>18:00 запознаване, 19:00 онлайн лекция 1</span></li>
+    <li><span class="dn">Ден 2</span><span class="dm">Онлайн</span><b>Онлайн лекция 2</b><span>от 19:00</span></li>
+    <li><span class="dn">Ден 3</span><span class="dm">Онлайн</span><b>Онлайн лекция 3</b><span>от 19:00</span></li>
+    <li class="pr"><span class="dn">Ден 4</span><span class="dm">Практика</span><b>Конструкции и монтаж</b><span>присъствено, във вашия град</span></li>
+    <li class="pr"><span class="dn">Ден 5</span><span class="dm">Практика</span><b>Хибридни инвертори</b><span>присъствено</span></li>
+    <li class="pr"><span class="dn">Ден 6</span><span class="dm">Практика</span><b>Термопомпи със солари и пускане на цялата система</b><span>присъствено</span></li>
+  </ol>
+  <p class="note">След курса: подготовка и изпит през следващата седмица.</p>
+
+  <h2 style="margin-top:56px">Колко струва.</h2>
+  <div class="prices">
+    <div class="pc hi"><span>Ранно записване</span><b>470 €</b><small>за първите 10 в група · спестявате 100 €</small></div>
+    <div class="pc"><span>Стандартна цена</span><b>570 €</b><small>с ДДС</small></div>
+    <div class="pc"><span>Дуо, за двама</span><b>800 €</b><small>по 400 € на човек · спестявате по 170 €</small></div>
+  </div>
+
+  <h2 style="margin-top:56px" id="groups-solar">Предстоящи групи.</h2>
+  <div class="cityf" id="cityf"></div>
+  <div class="sgroups" id="sgroups"></div>
+  <p class="note">Не виждате удобна дата? Обадете се на <a href="tel:+359878881815">0878 881 815</a> и ще ви кажем кога е следващата група.</p>
+  <div class="alt" style="color:#fff"><h3>Соларен специалист <span class="ex">пример</span></h3><div style="font-size:15px;color:#c9c9c0">Практика с високоволтови индустриални батерии на реално оборудване, Варна и Пловдив. Дата: по запитване.</div></div>
+</div></section>
+
+<section class="band solar"><div class="in">
   <div class="nums">
     <div><b>12+</b><span>години полеви опит</span></div>
     <div><b>4</b><span>учебни центъра в България</span></div>
@@ -835,6 +872,7 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
       </div>
       <div id="otherF">
         <h3 id="otherT">Разкажете ни повече</h3>
+        <div id="grpF"><label for="grpSel">Група</label><select id="grpSel"></select></div>
         <label for="ocity">Град</label><select id="ocity"><option>Пловдив</option><option>Габрово</option><option>Варна</option><option>Бургас</option><option>Друг</option></select>
         <label for="omsg">Съобщение</label><textarea id="omsg" rows="4" placeholder="Какво ви трябва?"></textarea>
       </div>
@@ -970,9 +1008,11 @@ const faqs = [
     ['Мога ли да откажа записването?','Да, безплатно до 48 часа преди началото на курса. При по-късна отмяна се дължи цената на едно занятие.']
   ]],
   ['Соларни обучения',[
-    ['Колко трае соларният курс?','6 дни: 3 вечерни онлайн лекции и 3 дни практика с реално оборудване.'],
-    ['Какъв документ получавам?','Курсът ви подготвя за изпит за удостоверение за професионално обучение.'],
+    ['Колко трае соларният курс?','6 учебни дни: 3 онлайн лекции вечер от 19:00 и 3 дни присъствена практика с реално оборудване.'],
+    ['Какъв документ получавам?','Удостоверение за професионално обучение, след успешно положен изпит. Подготовката и изпитът са през седмицата след курса.'],
     ['Мога ли да се запиша без опит?','Да. Курсът е подходящ и за начинаещи, и за техници, за мъже и жени.'],
+    ['Колко струва соларният курс?','Стандартната цена е 570 € с ДДС. За първите 10 записали се в група е 470 €. Дуо за двама е 800 € общо.'],
+    ['Кога са следващите групи?','22–27 февруари 2027 в Габрово и Пловдив, после април, юни, август и октомври в Пловдив, Варна, Габрово и Бургас. Всички дати са на страницата Соларни.'],
     ['Помагате ли за работа след курса?','Да. Ако желаете, изпращаме CV-то ви до ЕРП дружества и соларни фирми. Всеки работодател решава сам. Може и да работите с клиенти чрез профил в картата на техниците.']
   ]],
   ['Соларни системи и 3D печат',[
@@ -1007,7 +1047,7 @@ const titles={course:'Соларно обучение',solar:'Соларни у�
 function show(n){
   s=n; st.forEach((e,i)=>e.classList.toggle('on',i===n));
   bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(n,2)));
-  const k=goal()==='kid'; $('kidF').hidden=!k; $('otherF').hidden=k; $('otherT').textContent=titles[goal()]||'';
+  const k=goal()==='kid'; $('kidF').hidden=!k; $('otherF').hidden=k; $('otherT').textContent=titles[goal()]||''; $('grpF').hidden=goal()!=='course';
   $('pT').textContent=k?'Данни за родителя':'Вашите данни';
   $('back').hidden=n===0||n===3; $('nav2').hidden=n===3;
   $('next').textContent=n===2?'Изпрати':'Напред'; $('err').textContent='';
@@ -1029,13 +1069,13 @@ const pages=[...document.querySelectorAll('[data-page]')].map(e=>e.dataset.page)
 const navLinks=[...document.querySelectorAll('#nav a')];
 const names={home:'Начало',stem:'STEM кръжоци',solar:'Соларни решения и обучения',creative:'Креативно инженерство',about:'За нас',gallery:'Галерия',faq:'Въпроси',contact:'Свържи се',privacy:'Поверителност',terms:'Общи условия',cookies:'Бисквитки'};
 function route(){
-  let p=location.hash.slice(1); if(!pages.includes(p)) p='home';
+  let p=location.hash.slice(1); const sub=p==='quiz'; if(!pages.includes(p)) p='home';
   document.querySelectorAll('[data-page]').forEach(e=>e.hidden=e.dataset.page!==p);
   navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
   $('endcta').hidden=p==='contact';
   document.title='USSX · '+names[p];
   $('nav').classList.remove('open'); $('burger').setAttribute('aria-expanded','false');
-  window.scrollTo(0,0);
+  if(sub) $('quizsec').scrollIntoView(); else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 
@@ -1043,6 +1083,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-goal]'); if(!a) return;
   const r=$('g-'+a.dataset.goal); if(r) r.checked=true;
   if(a.dataset.course) $('kcourse').selectedIndex=+a.dataset.course;
+  if(a.dataset.grp){const o=[...$('grpSel').options].find(x=>x.text===a.dataset.grp);if(o)$('grpSel').value=o.text}
   show(a.dataset.course?1:0);
 });
 $('burger').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
@@ -1054,8 +1095,49 @@ $('ckAll').addEventListener('click',()=>setCk('all'));
 $('ckMin').addEventListener('click',()=>setCk('min'));
 $('cookieOpen').addEventListener('click',()=>{$('cookie').hidden=false});
 
+const sGroups=[['Габрово','22–27 февруари 2027','feb'],['Пловдив','22–27 февруари 2027','feb'],['Варна','25–30 април 2027','apr'],['Пловдив','25–30 април 2027','apr'],['Пловдив','28 юни – 3 юли 2027','jun'],['Бургас','30 август – 4 септември 2027','aug'],['Варна','30 август – 4 септември 2027','aug'],['Пловдив','30 август – 4 септември 2027','aug'],['Габрово','25–30 октомври 2027','oct'],['Пловдив','25–30 октомври 2027','oct']];
+const cities=['Всички','Пловдив','Габрово','Варна','Бургас'];let cf='Всички';
+function drawSG(){
+  $('cityf').innerHTML=cities.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cf}">${c}</button>`).join('');
+  $('sgroups').innerHTML=sGroups.filter(g=>cf==='Всички'||g[0]===cf).map((g,i)=>`<div class="sg"><span><b>${g[1]}</b><small>570 € · ранно 470 € за първите 10</small></span><span>${g[0]}</span><a class="btn b2" href="#contact" data-goal="course" data-grp="${g[0]}, ${g[1]}">Запиши се</a></div>`).join('');
+}
+$('cityf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawSG()}});
+drawSG();
+$('grpSel').innerHTML='<option>Още не знам</option>'+sGroups.map(g=>`<option>${g[0]}, ${g[1]}</option>`).join('');
+
+/* quiz */
+const QZ={
+  start:{q:'За кого търсите курс?',o:[['За дете','kid'],['За себе си (възрастен)','adult']]},
+  kid:{q:'На колко години е детето?',o:[['5–7 години','k57'],['8–12 години','k812']]},
+  k812:{q:'Какво му харесва най-много?',o:[['Да строи и да кара това, което е направил','r2'],['Роботи и програмиране','r1'],['Да рисува, проектира и създава предмети','r0']]},
+  adult:{q:'Имате ли опит с електричество или солари?',o:[['Не, започвам от нулата','city'],['Да, техник или електротехник съм','city']]},
+  city:{q:'В кой град ви е удобна практиката?',o:[['Пловдив','Пловдив'],['Габрово','Габрово'],['Варна','Варна'],['Бургас','Бургас']]}
+};
+const kres=[['3D печат: от идея до обект','8–12 години · 8 занятия × 90 мин · до 10 деца',0],['Lego роботика','8–12 години · 8 занятия × 90 мин · до 10 деца',1],['Infento: построй си превозно средство','5–12 години · 8 занятия × 90 мин · до 10 деца',2]];
+let qh=[];
+function qdraw(k){
+  const box=$('qz');
+  if(k==='k57'||/^r\d$/.test(k)){
+    const r=k==='k57'?kres[2]:kres[+k[1]];
+    box.innerHTML=`<div class="qres"><div class="qstep">Нашето предложение</div><h3>${r[0]}</h3><p style="color:var(--mute);margin:0">${r[1]}. Регистрацията е безплатна, плащането е на място.</p><a class="btn b2" href="#contact" data-goal="kid" data-course="${r[2]}">Запиши детето</a><a class="btn b3" href="#stem">Виж всички кръжоци</a></div><button class="qback" type="button" data-qb>← Започни отначало</button>`;return;
+  }
+  if(cities.includes(k)&&k!=='Всички'){
+    const g=sGroups.find(x=>x[0]===k);
+    box.innerHTML=`<div class="qres"><div class="qstep">Нашето предложение</div><h3>Курс за монтажник на фотоволтаици</h3><p style="color:var(--mute);margin:0">Подходящ е и за начинаещи, и за техници. Най-близката група ${/^[ВвФф]/.test(k)?'във':'в'} ${k}: <b style="color:var(--ink)">${g?g[1]:'по запитване'}</b>. От 470 € при ранно записване.</p><a class="btn b2" href="#contact" data-goal="course" data-grp="${g?g[0]+', '+g[1]:''}">Запази място</a><a class="btn b3" href="#solar">Виж програмата</a></div><button class="qback" type="button" data-qb>← Започни отначало</button>`;return;
+  }
+  const st=QZ[k];
+  box.innerHTML=`<div class="qstep">Въпрос ${qh.length+1} от 3</div><h3>${st.q}</h3><div class="qopts">${st.o.map(o=>`<button type="button" data-q="${o[1]}">${o[0]}</button>`).join('')}</div>${qh.length?'<button class="qback" type="button" data-qp>← Назад</button>':''}`;
+}
+$('qz').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.q){qh.push(b.dataset.q);qdraw(b.dataset.q)}
+  else if(b.hasAttribute('data-qb')){qh=[];qdraw('start')}
+  else if(b.hasAttribute('data-qp')){qh.pop();qdraw(qh.at(-1)||'start')}
+});
+qdraw('start');
+
 show(0); route();
-const rvs=document.querySelectorAll('.why>div,.dir,.course,.rev,.steps li,.cgrid>div,.team figure,.gal figure,.viz');
+const rvs=document.querySelectorAll('.why>div,.dir,.course,.rev,.steps li,.cgrid>div,.team figure,.gal figure,.viz,.days li,.pc,.path');
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
   rvs.forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('rv','pre');io.observe(el)}});
