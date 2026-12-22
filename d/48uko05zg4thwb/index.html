@@ -339,6 +339,12 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 .sg .btn{min-height:44px;padding:0 16px;font-size:15px}
 @media(max-width:560px){.sg{grid-template-columns:minmax(0,1fr) auto}.sg>span:nth-child(2){grid-column:1}}
 #grpF{margin-top:6px}
+.dep{margin-top:14px;background:#141414;color:#fff;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.dep span:not(.ex){color:#d6d6cf}.dep .ex{align-self:flex-start;margin:4px 0 0}
+.pc em{font-style:normal;font-size:14px;font-weight:700;margin-top:10px;padding-top:10px;border-top:1px dashed currentColor;opacity:.85}
+.depbox{margin-top:14px;background:#fff6e0;border:1.5px solid #f5a400;border-radius:14px;padding:14px}
+.depbox div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:4px 0}
+.depbox b{font:800 22px Manrope,sans-serif}.depbox p{margin:6px 0 0;font-size:14px;color:#5c5c56}
 /* ===== v4 визуали ===== */
 .viz svg{width:100%;height:auto}
 .flow-viz{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,28px);color:var(--ink)}
@@ -416,7 +422,7 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
     </a>
     <a class="path" href="#solar">
       <img src="https://www.ussxacademy.bg/images/solar/solar-installation-02.jpg" alt="Монтаж на фотоволтаични панели" onerror="this.remove()">
-      <span class="pbody"><span class="pk">За възрастни, и без опит</span><b>Курс за монтажник на фотоволтаици</b><span>6 дни: 3 вечери онлайн и 3 дни практика. Следваща група на 22 февруари.</span><span class="btn b1">Виж курса · от 470 €</span></span>
+      <span class="pbody"><span class="pk">За възрастни, и без опит</span><b>Курс за монтажник на фотоволтаици</b><span>6 дни: 3 вечери онлайн и 3 дни практика. Следваща група на 22 февруари. От 470 €, място се запазва със 100 € капаро <span class="ex">пример</span></span><span class="btn b1">Запази място със 100 €</span></span>
     </a>
   </div>
   <div class="trust">
@@ -599,7 +605,8 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
       <div class="price">470 €</div>
       <div style="font-size:15px">ранно записване, за първите 10 записали се · с ДДС</div>
       <div class="plist"><span>Стандартна цена</span><b>570 €</b><span>Дуо, за двама</span><b>800 €</b></div>
-      <a class="btn b2" style="width:100%;margin-top:14px" href="#contact" data-goal="course">Запази място</a>
+      <div class="dep"><b>Запазвате място със 100 € сега</b><span>Останалите 370 € плащате в първия ден на практиката.</span><span class="ex">пример</span></div>
+      <a class="btn b2" style="width:100%;margin-top:14px" href="#contact" data-goal="course">Запази място със 100 €</a>
       <a class="sm" href="#groups-solar">Всички дати до октомври 2027 →</a>
     </div>
   </div>
@@ -628,10 +635,12 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 
   <h2 style="margin-top:56px">Колко струва.</h2>
   <div class="prices">
-    <div class="pc hi"><span>Ранно записване</span><b>470 €</b><small>за първите 10 в група · спестявате 100 €</small></div>
-    <div class="pc"><span>Стандартна цена</span><b>570 €</b><small>с ДДС</small></div>
-    <div class="pc"><span>Дуо, за двама</span><b>800 €</b><small>по 400 € на човек · спестявате по 170 €</small></div>
+    <div class="pc hi"><span>Ранно записване</span><b>470 €</b><small>за първите 10 в група · спестявате 100 €</small><em>100 € сега + 370 € в първия ден на практиката</em></div>
+    <div class="pc"><span>Стандартна цена</span><b>570 €</b><small>с ДДС</small><em>100 € сега + 470 € в първия ден на практиката</em></div>
+    <div class="pc"><span>Дуо, за двама</span><b>800 €</b><small>по 400 € на човек · спестявате по 170 €</small><em>200 € сега (по 100 € на човек) + 600 € в първия ден на практиката</em></div>
   </div>
+
+  <p class="note">Запазвате мястото си с капаро от 100 € на човек и цената, на която сте се записали, остава. Остатъкът се плаща в първия ден на практиката (ден 4). <span class="ex">пример</span></p>
 
   <h2 style="margin-top:56px" id="groups-solar">Предстоящи групи.</h2>
   <div class="cityf" id="cityf"></div>
@@ -872,7 +881,9 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
       </div>
       <div id="otherF">
         <h3 id="otherT">Разкажете ни повече</h3>
-        <div id="grpF"><label for="grpSel">Група</label><select id="grpSel"></select></div>
+        <div id="grpF"><label for="grpSel">Група</label><select id="grpSel"></select>
+          <label for="priceSel">Цена</label><select id="priceSel"><option value="470">Ранно записване: 470 €</option><option value="570">Стандартна: 570 €</option><option value="800">Дуо, за двама: 800 €</option></select>
+          <div class="depbox" id="depbox"></div></div>
         <label for="ocity">Град</label><select id="ocity"><option>Пловдив</option><option>Габрово</option><option>Варна</option><option>Бургас</option><option>Друг</option></select>
         <label for="omsg">Съобщение</label><textarea id="omsg" rows="4" placeholder="Какво ви трябва?"></textarea>
       </div>
@@ -887,7 +898,7 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
       <label class="chk" for="agree"><input id="agree" type="checkbox"> <span>Съгласен/на съм с <a href="#terms">Общите условия</a> и <a href="#privacy">Политиката за поверителност</a>.</span></label>
     </div>
     <div class="st" data-s="3">
-      <div class="ok"><div class="big">✓</div><h3>Благодарим!</h3><p style="margin-inline:auto;color:#4a5270">Получихме запитването. Ще се свържем с вас на посочения телефон, за да го потвърдим.</p><button type="button" class="btn b3" id="again">Ново запитване</button></div>
+      <div class="ok"><div class="big">✓</div><h3>Благодарим!</h3><p style="margin-inline:auto;color:#4a5270">Получихме запитването. Ще се свържем с вас на посочения телефон, за да го потвърдим и да ви изпратим данни за плащане на капарото, ако сте избрали соларен курс.</p><button type="button" class="btn b3" id="again">Ново запитване</button></div>
     </div>
     <div class="err" id="err" role="alert"></div>
     <div class="nav2" id="nav2">
@@ -1011,7 +1022,9 @@ const faqs = [
     ['Колко трае соларният курс?','6 учебни дни: 3 онлайн лекции вечер от 19:00 и 3 дни присъствена практика с реално оборудване.'],
     ['Какъв документ получавам?','Удостоверение за професионално обучение, след успешно положен изпит. Подготовката и изпитът са през седмицата след курса.'],
     ['Мога ли да се запиша без опит?','Да. Курсът е подходящ и за начинаещи, и за техници, за мъже и жени.'],
-    ['Колко струва соларният курс?','Стандартната цена е 570 € с ДДС. За първите 10 записали се в група е 470 €. Дуо за двама е 800 € общо.'],
+    ['Колко струва соларният курс?','Стандартната цена е 570 € с ДДС. За първите 10 записали се в група е 470 €. Дуо за двама е 800 € общо. Място се запазва със 100 € капаро (пример).'],
+    ['Как се плаща соларният курс?','Запазвате място с капаро от 100 € на човек и цената, на която сте се записали, остава. Остатъкът се плаща в първия ден на практиката. При 470 € това е 100 € сега и 370 € после (примерни условия).'],
+    ['Какво става със 100-те евро, ако се откажа?','При отказ до 48 часа преди началото на курса ги връщаме изцяло. При по-късен отказ можете да ги прехвърлите към следваща група (примерни условия).'],
     ['Кога са следващите групи?','22–27 февруари 2027 в Габрово и Пловдив, после април, юни, август и октомври в Пловдив, Варна, Габрово и Бургас. Всички дати са на страницата Соларни.'],
     ['Помагате ли за работа след курса?','Да. Ако желаете, изпращаме CV-то ви до ЕРП дружества и соларни фирми. Всеки работодател решава сам. Може и да работите с клиенти чрез профил в картата на техниците.']
   ]],
@@ -1044,10 +1057,15 @@ const f=$('f'), st=[...f.querySelectorAll('.st')], bars=[...f.querySelectorAll('
 let s=0;
 const goal=()=>f.querySelector('input[name=goal]:checked').value;
 const titles={course:'Соларно обучение',solar:'Соларни услуги',print:'Запитване за 3D печат'};
+function drawDep(){
+  const v=+$('priceSel').value, now=v===800?200:100, rest=v-now;
+  $('depbox').innerHTML=`<div><span>Плащате сега, за да запазите място</span><b>${now} €</b></div><div><span>Плащате в първия ден на практиката</span><b>${rest} €</b></div><p>Примерни условия. В демото не се плаща нищо. <span class="ex">пример</span></p>`;
+}
+$('priceSel').addEventListener('change',drawDep);
 function show(n){
   s=n; st.forEach((e,i)=>e.classList.toggle('on',i===n));
   bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(n,2)));
-  const k=goal()==='kid'; $('kidF').hidden=!k; $('otherF').hidden=k; $('otherT').textContent=titles[goal()]||''; $('grpF').hidden=goal()!=='course';
+  const k=goal()==='kid'; $('kidF').hidden=!k; $('otherF').hidden=k; $('otherT').textContent=titles[goal()]||''; $('grpF').hidden=goal()!=='course'; drawDep();
   $('pT').textContent=k?'Данни за родителя':'Вашите данни';
   $('back').hidden=n===0||n===3; $('nav2').hidden=n===3;
   $('next').textContent=n===2?'Изпрати':'Напред'; $('err').textContent='';
