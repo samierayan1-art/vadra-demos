@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="bg" data-skin="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -377,6 +377,59 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
 .rv{transition:opacity .6s ease,transform .6s ease}
 .rv.pre{opacity:.15;transform:translateY(18px)}
 @media(prefers-reduced-motion:reduce){.rv.pre{opacity:1;transform:none}}
+
+/* ===== v7: премиум + 3 визии ===== */
+.band{padding-block:clamp(56px,8vw,128px)}
+h1{font-size:clamp(40px,6.2vw,80px);line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;letter-spacing:-.03em;margin-bottom:.4em}
+.lead{font-size:clamp(17px,1.5vw,21px);line-height:1.55}
+.tag{background:none!important;padding:0!important;color:var(--mute)!important;font-weight:600;font-size:15px}
+.ex{background:transparent;color:#c2410c;border:1px solid currentColor;font-weight:600;font-size:13px;padding:0 7px;opacity:.85}
+.why .ico,.dir .ico{display:none}
+.why b{color:var(--ink)}
+.why div,.dir,.course,.rev,.days li,.pc,.sg,.cgrid div{box-shadow:none}
+.dir{min-height:180px}
+.path{min-height:clamp(360px,42vw,560px)}
+.rv{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(24px)}
+.btn{min-height:54px;padding:0 28px}
+/* A: бяла */
+html[data-skin=a]{color-scheme:light;--bg:#ffffff;--soft:#f6f6f4;--card:#ffffff;--line:#ebebe7;--ink:#0a0a0a;--mute:#6b6b66}
+html[data-skin=a] .solar,html[data-skin=a] .quizband{background:var(--soft);color:var(--ink)}
+html[data-skin=a] .solar .lead,html[data-skin=a] .quizband .lead,html[data-skin=a] .nums span,html[data-skin=a] .solar .src,html[data-skin=a] .solar .crumb{color:var(--mute)}
+html[data-skin=a] .nums div{border-color:var(--line)}html[data-skin=a] .nums b{color:var(--ink)}
+html[data-skin=a] .free div{background:var(--card)}
+html[data-skin=a] .quizband .tag{color:var(--mute)!important;background:none}
+html[data-skin=a] .d1{background:var(--soft);color:var(--ink)}
+html[data-skin=a] .d3{background:var(--soft);border:0}
+html[data-skin=a] .why div,html[data-skin=a] .course,html[data-skin=a] .rev,html[data-skin=a] .days li,html[data-skin=a] .pc:not(.hi),html[data-skin=a] .sg,html[data-skin=a] .steps li,html[data-skin=a] .team figure{border-color:var(--line)}
+html[data-skin=a] .soft{background:var(--soft)}
+html[data-skin=a] .ph{border-bottom:0}
+html[data-skin=a] .strip{background:#fff;color:#6b6b66;border-bottom:1px solid #ebebe7}html[data-skin=a] .strip a:hover{color:#000}
+/* B: тъмна */
+html[data-skin=b]{color-scheme:dark;--bg:#0b0b0a;--soft:#121211;--card:#151513;--line:#262623;--ink:#f2efe8;--mute:#a19e95;--sun:#e9a23b}
+html[data-skin=b] .b2{background:#f2efe8;color:#0b0b0a}html[data-skin=b] .b2:hover{background:#fff}
+html[data-skin=b] .b3{color:var(--ink)}
+html[data-skin=b] .quizband{background:var(--soft);color:var(--ink)}
+html[data-skin=b] .quizband .lead{color:var(--mute)}html[data-skin=b] .quizband .tag{color:var(--mute)!important}
+html[data-skin=b] .strip,html[data-skin=b] footer,html[data-skin=b] .contact,html[data-skin=b] .solar,html[data-skin=b] .shero{background:#0b0b0a}
+html[data-skin=b] .d2{background:var(--card);border:1px solid var(--line)}html[data-skin=b] .d3{background:var(--card)}
+html[data-skin=b] .d1{background:var(--sun);color:#0b0b0a}
+html[data-skin=b] header{background:rgba(11,11,10,.85)}
+html[data-skin=b] .path::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.9))}
+html[data-skin=b] .hero2{background:radial-gradient(1200px 500px at 80% -10%,rgba(233,162,59,.14),transparent 60%),var(--bg)}
+html[data-skin=b] .endcta{background:var(--sun)}
+html[data-skin=b] .depbox{color:#141414}
+html[data-skin=b] .flow-viz .wire{stroke:#6d6a62}
+html[data-skin=b] .flow-viz g[stroke="#1b1b19"]{stroke:#d8d4ca}
+html[data-skin=b] .ex{color:#ff8a5c}
+/* превключвател */
+.skinsw{position:fixed;left:16px;bottom:16px;z-index:45;background:#0a0a0a;color:#fff;border-radius:14px;padding:6px;display:flex;gap:4px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);font:600 14px Onest,sans-serif}
+.skinsw span{padding:0 8px;color:#bdbdb6}
+.skinsw button{min-height:40px;min-width:44px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:#fff;font:700 14px Onest,sans-serif;cursor:pointer}
+.skinsw button[aria-pressed=true]{background:#fff;color:#0a0a0a}
+@media(max-width:600px){.skinsw{bottom:auto;top:70px;left:auto;right:10px;padding:4px}.skinsw button{min-height:36px;padding:0 8px;font-size:13px}.skinsw span{display:none}}
+html[data-skin=c] .quizband .tag{color:#bdbdb6!important}
 </style>
 </head>
 <body>
@@ -970,6 +1023,7 @@ nav a:hover,nav a.on{color:var(--ink)}nav a.on{box-shadow:inset 0 -3px 0 var(--s
   <div class="legal"><span>© 2026 USSX</span><a href="#privacy">Поверителност</a><a href="#terms">Общи условия</a><a href="#cookies">Бисквитки</a><span>Личните данни се обработват съгласно GDPR (Регламент ЕС 2016/679) и ЗЗЛД.</span></div>
 </div></footer>
 
+<div class="skinsw" role="group" aria-label="Изберете визия"><span>Визия:</span><button type="button" data-skin="a" title="Чисто бяла">А · Бяла</button><button type="button" data-skin="b" title="Тъмна">Б · Тъмна</button><button type="button" data-skin="c" title="Топла">В · Топла</button></div>
 <div class="mbar"><a class="btn b2" href="#contact" data-goal="kid">Запиши дете</a><a class="btn b1" href="tel:+359878881815">Обади се</a></div>
 
 <div class="cookie" id="cookie" hidden role="dialog" aria-label="Бисквитки">
@@ -1154,6 +1208,11 @@ $('qz').addEventListener('click',e=>{
 });
 qdraw('start');
 
+const skinBtns=[...document.querySelectorAll('.skinsw button')];
+function setSkin(k){document.documentElement.dataset.skin=k;skinBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k));try{localStorage.setItem('ussx_skin',k)}catch(e){}}
+skinBtns.forEach(b=>b.addEventListener('click',()=>setSkin(b.dataset.skin)));
+let sk=new URLSearchParams(location.search).get('v');if(!['a','b','c'].includes(sk)){try{sk=localStorage.getItem('ussx_skin')}catch(e){}}
+setSkin(['a','b','c'].includes(sk)?sk:'a');
 show(0); route();
 const rvs=document.querySelectorAll('.why>div,.dir,.course,.rev,.steps li,.cgrid>div,.team figure,.gal figure,.viz,.days li,.pc,.path');
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
