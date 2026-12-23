@@ -540,6 +540,7 @@ html[data-skin=d] .pick label:has(input:checked){border-color:var(--sun);backgro
 @media(max-width:700px){.fx-hero{min-height:calc(100svh - 70px)}.fx-meta .fx-scroll{display:none}.fx-cta{display:grid;grid-template-columns:1fr 1fr}.fx-cta .btn{padding:0 8px}}
 @media(max-width:330px){.fx-cta{grid-template-columns:1fr}}
 html[data-skin=d] .hero8b{padding-top:clamp(28px,4vw,56px)}
+main.pg-in{animation:pgIn .32s cubic-bezier(.2,.7,.2,1)}@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1346,8 +1347,14 @@ function route(){
   $('nav').classList.remove('open'); $('burger').setAttribute('aria-expanded','false');
   const st=history.state, y=st&&typeof st.y==='number'?st.y:null;
   window.__routeY=y;
-  if(y!==null){window.scrollTo(0,y);setTimeout(()=>window.scrollTo(0,y),120)}
-  else if(sub) $('quizsec').scrollIntoView(); else window.scrollTo(0,0);
+  /* сменяме страницата в същия кадър: без прескачане на скрола */
+  let ty=y!==null?y:(sub?$('quizsec').getBoundingClientRect().top+scrollY-70:0);
+  const L=window.__lenis;
+  if(L){L.scrollTo(ty,{immediate:true,force:true})}
+  window.scrollTo({top:ty,behavior:'instant'});
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+  if(y!==null)setTimeout(()=>{L?L.scrollTo(y,{immediate:true,force:true}):window.scrollTo({top:y,behavior:'instant'})},120);
+  const m=document.getElementById('main');m.classList.remove('pg-in');void m.offsetWidth;m.classList.add('pg-in');
 }
 addEventListener('hashchange',route);
 /* назад (бутон или плъзгане) връща на същото място: пазим позицията във всеки запис на историята */

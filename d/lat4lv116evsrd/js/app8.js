@@ -23,7 +23,7 @@
     if (days) {
       gsap.from('.days li', { y: 30, opacity: 0, stagger: 0.12, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: days, start: 'top 80%' } });
     }
-    addEventListener('hashchange', () => setTimeout(() => { const y = typeof window.__routeY === 'number' ? window.__routeY : (location.hash === '#quiz' ? null : 0); if (lenis && y !== null) lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.refresh(); }, 30));
+    addEventListener('hashchange', () => setTimeout(() => ScrollTrigger.refresh(), 60));
   }
 
   /* числата се броят нагоре веднъж, при първото показване */
