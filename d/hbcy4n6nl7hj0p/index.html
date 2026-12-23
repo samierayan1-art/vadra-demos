@@ -619,6 +619,16 @@ html[data-skin=x] .flow-viz .wire{stroke:#9aa6c2}html[data-skin=x] .flow-viz g[s
 .x-screen video{position:absolute;inset:0}
 @media(max-width:600px){.cookie{left:8px;right:8px;bottom:8px;padding:12px 14px}.cookie p{font-size:13px;margin-bottom:8px}.cookie .row{display:grid;grid-template-columns:1fr 1fr}.cookie .btn{padding:0 6px;font-size:13px;min-height:40px}}
 @media(max-width:600px){.endcta .cta{display:grid;grid-template-columns:minmax(0,1fr)}.endcta .cta .btn{width:100%}}
+
+/* v10 поправки 2 */
+.x-screen{background:#111827 url(https://www.uss-x.bg/images/stem/infento-inzhenerstvo.png) center/cover}
+.x-screen::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,.15),rgba(10,14,26,.55))}
+.x-play{position:relative;z-index:1}
+.fx-k{font-size:14px!important}html[data-skin=x] .tag{font-size:14px}
+html[data-skin=x] h1,html[data-skin=x] h2,.x-orb b{text-wrap:balance}
+@media(max-width:600px){.endcta .cta .btn{width:100%!important}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}footer li,footer a{overflow-wrap:normal}}
+html[data-skin=x] .flow-viz{background:#dde5f5}
 </style>
 </head>
 <body>
@@ -654,7 +664,7 @@ html[data-skin=x] .flow-viz .wire{stroke:#9aa6c2}html[data-skin=x] .flow-viz g[s
 <!-- ============ НАЧАЛО ============ -->
 <div data-page="home">
 <section class="fx-hero x-hero" aria-label="USSX">
-  <svg class="fx-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="fx-bg" id="xbg" viewBox="0 80 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <radialGradient id="xFlare"><stop offset="0" stop-color="#f4ffd9"/><stop offset=".1" stop-color="#c9f27a" stop-opacity=".95"/><stop offset=".35" stop-color="#A8E63D" stop-opacity=".3"/><stop offset="1" stop-color="#A8E63D" stop-opacity="0"/></radialGradient>
       <radialGradient id="xAtmo" cx="50%" cy="100%" r="60%"><stop offset=".72" stop-color="#3B6FE8" stop-opacity="0"/><stop offset=".86" stop-color="#3B6FE8" stop-opacity=".45"/><stop offset=".95" stop-color="#6EC6F5" stop-opacity="0"/></radialGradient>
@@ -752,52 +762,7 @@ html[data-skin=x] .flow-viz .wire{stroke:#9aa6c2}html[data-skin=x] .flow-viz g[s
   </div>
 </div></section>
 
-<section class="band"><div class="in">
-  <h2>Как работи една соларна система.</h2>
-  <figure class="viz flow-viz" aria-label="Пътят на енергията: слънце, панели, инвертор, дом и мрежа">
-<svg viewBox="0 0 960 340" role="img">
- <defs><linearGradient id="pvg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#14161b"/></linearGradient></defs>
- <g class="spin" style="transform-origin:90px 90px">
-  <g stroke="#f5a400" stroke-width="6" stroke-linecap="round"><path d="M90 22v18M90 140v18M22 90h18M140 90h18M42 42l13 13M125 125l13 13M42 138l13-13M125 55l13-13"/></g>
- </g>
- <circle cx="90" cy="90" r="34" fill="#f5a400"/>
- <path class="ray" d="M120 115 L235 175" /><path class="ray" d="M105 125 L205 200" style="animation-delay:.4s"/>
- <g transform="translate(180 160)">
-  <path d="M0 70 L90 20 L170 55 L80 110Z" fill="url(#pvg2)" stroke="#fff" stroke-width="3"/>
-  <g stroke="#6b7385" stroke-width="2"><path d="M30 53 L110 88M60 37 L140 72M23 78 L113 28M53 93 L143 43"/></g>
-  <path d="M85 108 V150 M60 150 H110" stroke="#8a8a80" stroke-width="5"/>
- </g>
- <path id="dc2" class="wire" d="M330 230 C380 230 390 205 440 205"/>
- <g transform="translate(440 160)">
-  <rect width="96" height="100" rx="12" fill="#1b1b19"/><rect x="14" y="16" width="68" height="28" rx="5" fill="#2f2f2b"/>
-  <text x="48" y="36" text-anchor="middle" fill="#f5a400" font-size="14" font-weight="700">DC→AC</text>
-  <circle cx="30" cy="72" r="6" fill="#3be08a" class="blink"/><circle cx="66" cy="72" r="6" fill="#f5a400"/>
- </g>
- <path id="ac2" class="wire" d="M536 210 C590 210 600 220 650 220"/>
- <g transform="translate(650 120)">
-  <path d="M0 70 L70 15 L140 70Z" fill="#1b1b19"/><rect x="12" y="68" width="116" height="92" fill="#fff" stroke="#1b1b19" stroke-width="3"/>
-  <rect x="30" y="90" width="30" height="26" fill="#f5a400" class="glow"/><rect x="80" y="90" width="30" height="26" fill="#f5a400" class="glow" style="animation-delay:.8s"/>
-  <rect x="58" y="125" width="24" height="35" fill="#1b1b19"/>
- </g>
- <path id="ex2" class="wire" d="M790 220 C830 220 840 200 870 200"/>
- <g transform="translate(860 110)" stroke="#1b1b19" stroke-width="4" fill="none"><path d="M30 0 L10 150 M30 0 L50 150 M14 120 H46 M18 80 H42 M22 40 H38 M0 20 H60"/></g>
- <circle r="7" fill="#f5a400"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#dc2"/></animateMotion></circle>
- <circle r="7" fill="#3a8bff"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#ac2"/></animateMotion></circle>
- <circle r="7" fill="#3a8bff"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite"><mpath href="#ex2"/></animateMotion></circle>
- <g font-family="Onest,sans-serif" font-size="15" font-weight="700" fill="currentColor">
-  <text x="90" y="190" text-anchor="middle">Слънце</text>
-  <text x="270" y="330" text-anchor="middle">Панели</text>
-  <text x="385" y="255" text-anchor="middle" font-weight="500" font-size="13">постоянен ток</text>
-  <text x="488" y="290" text-anchor="middle">Инвертор</text>
-  <text x="593" y="245" text-anchor="middle" font-weight="500" font-size="13">променлив ток</text>
-  <text x="720" y="305" text-anchor="middle">Дом</text>
-  <text x="890" y="290" text-anchor="middle">Мрежа</text>
-  <text x="830" y="245" text-anchor="middle" font-weight="500" font-size="13">излишък</text>
- </g>
-</svg>
-<figcaption>Панелите превръщат светлината в постоянен ток, инверторът го прави променлив, домът го ползва, а излишъкът отива в мрежата през двупосочен електромер.</figcaption>
-</figure>
-</div></section>
+
 
 
 </div>
@@ -1409,6 +1374,8 @@ document.addEventListener('click',e=>{
   show(a.dataset.course?1:0);
 });
 $('burger').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o);$('burger').textContent=o?'✕':'☰'});
+
+(function(){const v=document.getElementById('xbg');if(!v)return;const f=()=>v.setAttribute('viewBox',innerWidth<700?'830 360 340 640':'0 80 1600 900');f();addEventListener('resize',f)})();
 document.querySelectorAll('.x-play').forEach(b=>b.addEventListener('click',()=>{const v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.autoplay=true;v.setAttribute('playsinline','');b.replaceWith(v);v.play().catch(()=>{})}));
 
 let ck=null; try{ck=localStorage.getItem('ussx_cookie_consent')}catch(e){}

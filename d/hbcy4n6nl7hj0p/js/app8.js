@@ -37,7 +37,7 @@
         const e = en[0];
         if (!e.isIntersecting) { if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = '0' + suf; } return; }
         io.disconnect(); if (!b.dataset.armed) return;
-        const t0 = performance.now(), ms = 1600;
+        const t0 = performance.now(), ms = 1000;
         (function step(now) { const k = Math.min(1, (now - t0) / ms), v = Math.round(n * (1 - Math.pow(1 - k, 3)));
           b.textContent = v + suf; if (k < 1) requestAnimationFrame(step); else b.textContent = fin; })(t0);
       }, { threshold: 0.5 });
