@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>USSX нов сайт демо</title>
+<link rel="icon" href="https://www.uss-x.bg/images/ussx-mark-transparent.png">
 <meta name="claude:search" content="Демо на нов многостраничен сайт за STEM и соларно ателие: начало, STEM кръжоци за деца, соларни обучения и услуги, креативно инженерство, за нас, галерия, въпроси, контакти и правни страници. Посетителят минава през менюто между страниците, разглежда курсове с примерни цени и графици и записва дете или се записва за курс през форма в три стъпки. Бял фон с ярко синьо и слънчево жълто, рисувани илюстрации.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -638,7 +639,7 @@ html[data-skin=x] .flow-viz{background:#dde5f5}
 @keyframes xFloat{50%{transform:translateY(-6px)}}
 .x-spin{transform-origin:108px 26px;animation:xRot 18s linear infinite}
 @keyframes xRot{to{transform:rotate(360deg)}}
-.x-blink{animation:xBl 2.6s ease-in-out infinite}@keyframes xBl{50%{opacity:.35}}
+.x-blink{animation:xBl 2.6s ease-in-out infinite}@keyframes xBl{50%{fill:#3f5a1a}}
 @media(prefers-reduced-motion:reduce){.x-fig,.x-spin,.x-blink{animation:none}}
 @media(max-width:860px){.x-fig{width:76px;top:24px;left:20px}}
 /* заглавие: да не се реже */
@@ -650,6 +651,47 @@ html[data-skin=x] .btn,html[data-skin=x] .x-btn,html[data-skin=x] .b1,html[data-
 html[data-skin=x] .chip,html[data-skin=x] .tag,html[data-skin=x] .pill{border-radius:4px!important}
 
 .x-gl{display:inline-block;padding:.04em .06em .2em 0;margin-bottom:-.16em;background-size:100% 100%}
+
+/* телефон: компактен първи екран */
+@media(max-width:700px){
+.fx-hero.x-hero{min-height:0;padding-bottom:16px}
+.x-hero .fx-in{padding-top:28px}
+.x-hero .fx-bg{top:auto;bottom:0;height:240px}
+.x-hero .fx-meta{margin-top:170px}
+.x-hero .x-shade{display:none}
+.x-hero .fx-k{margin-bottom:14px}
+.x-hero .lead{margin-bottom:22px}
+}
+
+/* телефон: по-плътно */
+@media(max-width:600px){
+html[data-skin=x] .band{padding-top:52px;padding-bottom:52px}
+.course .pic{aspect-ratio:auto!important;height:150px}
+.course .bd{padding:18px!important}
+.why{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
+.why>div{padding:16px 14px!important}.why .ico{display:none!important}
+.why h3{font-size:13px!important;margin:4px 0!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:manual}.why p{font-size:13px!important;line-height:1.45}.why b{font-size:26px!important}
+.nums{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.nums b{font-size:22px!important;white-space:nowrap;letter-spacing:-.02em}.nums span{font-size:12px!important;line-height:1.35}
+.team{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.team .ph-img{aspect-ratio:1!important}
+.team figcaption{padding:10px 2px!important}.team figcaption b{font-size:13px;display:block}.team figcaption span{font-size:11px;line-height:1.3;display:block}
+.sg{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:14px 16px!important}
+.sg>span:first-child{grid-column:1}.sg>span:nth-child(2){grid-column:1;font-size:13px;color:var(--mute)}
+.sg .btn{grid-column:2;grid-row:1/3;min-height:42px;padding:0 14px}
+.sg b{font-size:15px}.sg small{display:block;font-size:12px}
+.days{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}.days li{padding:14px!important}
+.endcta .cta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%}.endcta .cta .btn{width:100%;padding:0 8px}
+.steps li{padding:16px!important}
+.x-orb{min-height:0!important;padding-top:20px!important;padding-bottom:20px!important}
+}
+
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:22px 16px!important}.fgrid>:first-child,.fgrid>:last-child{grid-column:1/-1}footer li{font-size:14px}}
+
+@media(min-width:861px){html[data-skin=x] .cookie{left:auto;right:20px;bottom:20px;max-width:380px;margin:0;padding:14px 16px;border:1px solid #1f2a40;border-radius:8px}}
+@media(max-width:700px){.x-hero .x-sun{opacity:.55;transform:scale(.7)}}
+.x-d,.lead,.x-dirs p{text-wrap:pretty}
+@media(max-width:300px){.why{grid-template-columns:minmax(0,1fr)!important}.nums b{font-size:18px!important}.sg{grid-template-columns:minmax(0,1fr)!important}.sg .btn{grid-column:1;grid-row:auto}.endcta .cta{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -715,7 +757,7 @@ html[data-skin=x] .chip,html[data-skin=x] .tag,html[data-skin=x] .pill{border-ra
   <h2 id="xdirs" class="x-grad">Три направления, един екип.</h2>
   <p class="lead">Изберете накъде да продължите: курсове за деца, зелена енергия или 3D печат по заявка.</p>
   <div class="x-orbs">
-    <a class="x-orb o1" href="#stem"><svg class="x-fig" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc0ff"/><stop offset=".5" stop-color="#3B6FE8"/><stop offset="1" stop-color="#1a347f"/></linearGradient></defs><line x1="70" y1="14" x2="70" y2="34" stroke="#6f97ff" stroke-width="4" stroke-linecap="round"/><circle class="x-blink" cx="70" cy="12" r="7" fill="#A8E63D"/><rect x="24" y="34" width="92" height="74" rx="22" fill="url(#g1)"/><rect x="36" y="48" width="68" height="40" rx="14" fill="#0b1430"/><circle cx="56" cy="68" r="7" fill="#6EC6F5"/><circle cx="84" cy="68" r="7" fill="#6EC6F5"/><rect x="12" y="60" width="12" height="24" rx="5" fill="#2c57c4"/><rect x="116" y="60" width="12" height="24" rx="5" fill="#2c57c4"/><rect x="50" y="112" width="40" height="14" rx="6" fill="#2c57c4"/></svg><span class="x-n">01</span><b>STEM кръжоци</b><span class="x-d">Роботика, 3D печат и Infento за деца от 5 до 12 години.</span><span class="x-go">Към кръжоците →</span></a>
+    <a class="x-orb o1" href="#stem"><svg class="x-fig" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc0ff"/><stop offset=".5" stop-color="#3B6FE8"/><stop offset="1" stop-color="#1a347f"/></linearGradient></defs><line x1="70" y1="19" x2="70" y2="34" stroke="#6f97ff" stroke-width="4" stroke-linecap="round"/><circle class="x-blink" cx="70" cy="12" r="7" fill="#A8E63D"/><rect x="24" y="34" width="92" height="74" rx="22" fill="url(#g1)"/><rect x="36" y="48" width="68" height="40" rx="14" fill="#0b1430"/><circle cx="56" cy="68" r="7" fill="#6EC6F5"/><circle cx="84" cy="68" r="7" fill="#6EC6F5"/><rect x="12" y="60" width="12" height="24" rx="5" fill="#2c57c4"/><rect x="116" y="60" width="12" height="24" rx="5" fill="#2c57c4"/><rect x="50" y="112" width="40" height="14" rx="6" fill="#2c57c4"/></svg><span class="x-n">01</span><b>STEM кръжоци</b><span class="x-d">Роботика, 3D печат и Infento за деца от 5 до 12 години.</span><span class="x-go">Към кръжоците →</span></a>
     <a class="x-orb o2" href="#solar"><svg class="x-fig" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4ff9e"/><stop offset=".55" stop-color="#A8E63D"/><stop offset="1" stop-color="#4c7d14"/></linearGradient></defs><defs><radialGradient id="gs" cx=".4" cy=".35"><stop offset="0" stop-color="#fff9c9"/><stop offset="1" stop-color="#FFD84D"/></radialGradient></defs><circle cx="108" cy="26" r="12" fill="url(#gs)"/><g class="x-spin" stroke="#FFD84D" stroke-width="3.5" stroke-linecap="round"><line x1="108" y1="4" x2="108" y2="10" transform="rotate(0 108 26)"/><line x1="108" y1="4" x2="108" y2="10" transform="rotate(45 108 26)"/><line x1="108" y1="4" x2="108" y2="10" transform="rotate(90 108 26)"/><line x1="108" y1="4" x2="108" y2="10" transform="rotate(135 108 26)"/><line x1="108" y1="4" x2="108" y2="10" transform="rotate(180 108 26)"/><line x1="108" y1="4" x2="108" y2="10" transform="rotate(225 108 26)"/><line x1="108" y1="4" x2="108" y2="10" transform="rotate(270 108 26)"/><line x1="108" y1="4" x2="108" y2="10" transform="rotate(315 108 26)"/></g><path d="M34 62 L112 62 L96 108 L10 108 Z" fill="url(#g2)"/><g stroke="#0b1430" stroke-width="3"><line x1="22" y1="85" x2="104" y2="85"/><line x1="60" y1="62" x2="40" y2="108"/><line x1="86" y1="62" x2="68" y2="108"/></g><rect x="50" y="108" width="8" height="20" fill="#6f8f3a"/><rect x="34" y="126" width="40" height="6" rx="3" fill="#6f8f3a"/></svg><span class="x-n">02</span><b>Соларни решения</b><span class="x-d">Курс за монтажник на фотоволтаици и системи за дома и бизнеса.</span><span class="x-go">Към соларните →</span></a>
     <a class="x-orb o3" href="#creative"><svg class="x-fig" viewBox="0 0 140 140" aria-hidden="true"><path d="M70 14 L120 42 L70 70 L20 42 Z" fill="#c9ecff"/><path d="M20 42 L70 70 L70 126 L20 98 Z" fill="#6EC6F5"/><path d="M120 42 L70 70 L70 126 L120 98 Z" fill="#2f86b8"/><g fill="none" stroke="#0b1430" stroke-width="2" opacity=".35"><path d="M45 28 L95 56 M95 28 L45 56 M20 70 L70 98 L120 70 M45 56 L45 112 M95 56 L95 112"/></g><path d="M70 14 L120 42 L120 98 L70 126 L20 98 L20 42 Z" fill="none" stroke="#e6f7ff" stroke-width="2.5" stroke-linejoin="round"/></svg><span class="x-n">03</span><b>Креативно инженерство</b><span class="x-d">Моделиране, прототипи и 3D печат по заявка.</span><span class="x-go">Към проектите →</span></a>
   </div>
@@ -1396,7 +1438,7 @@ document.addEventListener('click',e=>{
 });
 $('burger').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o);$('burger').textContent=o?'✕':'☰'});
 
-(function(){const v=document.getElementById('xbg');if(!v)return;const f=()=>v.setAttribute('viewBox',innerWidth<700?'830 360 340 640':'0 80 1600 900');f();addEventListener('resize',f)})();
+(function(){const v=document.getElementById('xbg');if(!v)return;const f=()=>v.setAttribute('viewBox',innerWidth<700?'250 440 1500 1000':'0 80 1600 900');f();addEventListener('resize',f)})();
 document.querySelectorAll('.x-play').forEach(b=>b.addEventListener('click',()=>{const v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.autoplay=true;v.setAttribute('playsinline','');b.replaceWith(v);v.play().catch(()=>{})}));
 
 let ck=null; try{ck=localStorage.getItem('ussx_cookie_consent')}catch(e){}
