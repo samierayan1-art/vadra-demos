@@ -1,38 +1,22 @@
-/* Стъпки, които се сменят на едно място със скрола (като във филма). Без появяване и избледняване. */
+/* Програмата по дни и Пътят на енергията: сменят се с мишка (hover) или докосване. Нищо не зависи от скрола. */
 (function(){
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const secs=[...document.querySelectorAll('[data-scrolly]')];
-  if(reduce){document.documentElement.classList.add('sc-still');return}
-  document.documentElement.classList.add('sc-on');
-  const dots=new Map();
-  secs.forEach(s=>{const svg=s.querySelector('.sc-svg');if(svg){dots.set(s,{dot:svg.querySelector('.sc-dot'),ws:[...svg.querySelectorAll('.w')]})}});
-  let last=-1;
-  function frame(){
-    const y=scrollY,vh=innerHeight;
-    if(y!==last){last=y;
-      secs.forEach(s=>{
-        if(s.offsetParent===null)return;
-        const r=s.getBoundingClientRect(),n=+s.dataset.n||1,span=r.height-vh;
-        let p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
-        const i=Math.min(n-1,Math.floor(p*n*0.9999+ (p>=1?0:0)));
-        s.style.setProperty('--p',p.toFixed(4));
-        if(s._i!==i){s._i=i;s.dataset.i=i;
-          [...s.querySelectorAll('.sc-list>li,.sc-pics>img,.sc-cap>p')].forEach(e=>{const k=[...e.parentNode.children].indexOf(e);e.classList.toggle('on',k===i);e.classList.toggle('past',k<i)});
-          s.querySelectorAll('[data-sc-num]').forEach(b=>b.textContent=String(i+1).padStart(2,'0'));
-          s.querySelectorAll('.k').forEach(g=>g.classList.toggle('lit',+g.dataset.k<=i));
-        }
-        const fb=s.querySelector('.sc-flowbox'),sv=fb&&fb.querySelector('.sc-svg');if(sv&&innerWidth<=860){const sh=Math.min(0,fb.clientWidth-sv.getBoundingClientRect().width/ (1));sv.style.transform='translateX('+(sh*Math.min(1,p*1.25)).toFixed(1)+'px)'}else if(sv)sv.style.transform='';
-        const d=dots.get(s);
-        if(d){ // токът тече по жицата между стъпките, точно колкото е скролнато
-          const f=p*n,seg=Math.min(n-2,Math.max(0,Math.floor(f-0.5))),lp=Math.min(1,Math.max(0,f-0.5-seg));
-          d.ws.forEach((w,k)=>{const o=k<seg?0:k===seg?1-lp:1;w.style.strokeDashoffset=o;w.style.opacity=o>.995?0:1});
-          const w=d.ws[seg];if(w&&f>0.5&&lp<1){const L=w.getTotalLength(),pt=w.getPointAtLength(L*lp);d.dot.setAttribute('cx',pt.x);d.dot.setAttribute('cy',pt.y);d.dot.style.opacity=1}else d.dot.style.opacity=0;
-        }
-      });
+  const root=document.documentElement;root.classList.add('sc-on');
+  document.querySelectorAll('[data-scrolly]').forEach(s=>{
+    const n=+s.dataset.n||1, flow=s.querySelector('.sc-svg');
+    const dot=flow&&flow.querySelector('.sc-dot'), ws=flow?[...flow.querySelectorAll('.w')]:[];
+    function set(i){
+      s.dataset.i=i;
+      s.querySelectorAll('.sc-list>li,.sc-pics>img,.sc-cap>p,.sc-steps>button').forEach(e=>{const k=[...e.parentNode.children].indexOf(e);e.classList.toggle('on',k===i);e.classList.toggle('past',k<i);if(e.tagName==='BUTTON'||e.tagName==='LI')e.setAttribute('aria-pressed',k===i)});
+      s.querySelectorAll('[data-sc-num]').forEach(b=>b.textContent=String(i+1).padStart(2,'0'));
+      s.querySelectorAll('.k').forEach(g=>g.classList.toggle('lit',+g.dataset.k<=i));
+      ws.forEach((w,k)=>{w.style.strokeDashoffset=k<i?0:1;w.style.opacity=k<i?1:0});
+      if(dot){const w=ws[i-1];if(w){const pt=w.getPointAtLength(w.getTotalLength());dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.style.opacity=1}else dot.style.opacity=0}
+      s.querySelector('.sc-bar i')?.style.setProperty('--p',((i+1)/n).toFixed(3));
     }
-    requestAnimationFrame(frame);
-  }
-  addEventListener('hashchange',()=>{last=-1;secs.forEach(s=>s._i=-1)});
-  addEventListener('resize',()=>last=-1);
-  requestAnimationFrame(frame);
+    const pick=(el,i)=>{el.addEventListener('mouseenter',()=>set(i));el.addEventListener('focus',()=>set(i));el.addEventListener('click',()=>set(i))};
+    s.querySelectorAll('.sc-list>li').forEach((li,i)=>{li.tabIndex=0;li.setAttribute('role','button');pick(li,i)});
+    s.querySelectorAll('.sc-steps>button').forEach((b,i)=>pick(b,i));
+    s.querySelectorAll('.k').forEach(g=>{const i=+g.dataset.k;g.style.cursor='pointer';pick(g,i)});
+    set(flow?n-1:0);
+  });
 })();
