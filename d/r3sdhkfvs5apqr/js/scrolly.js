@@ -13,8 +13,9 @@
       if(dot){const w=ws[i-1];if(w){const pt=w.getPointAtLength(w.getTotalLength());dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.style.opacity=1}else dot.style.opacity=0}
       s.querySelector('.sc-bar i')?.style.setProperty('--p',((i+1)/n).toFixed(3));
     }
-    const pick=(el,i)=>{el.addEventListener('mouseenter',()=>set(i));el.addEventListener('focus',()=>set(i));el.addEventListener('click',()=>set(i))};
-    s.querySelectorAll('.sc-list>li').forEach((li,i)=>{li.tabIndex=0;li.setAttribute('role','button');pick(li,i)});
+    const pick=(el,i)=>{el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY)&&s.dataset.i!=i)set(i)});el.addEventListener('focus',()=>set(i));el.addEventListener('click',()=>set(i))};      // сменя се само при истинско движение на мишката, не и когато страницата се скролва под нея
+    const pics=[...s.querySelectorAll('.sc-pics>img')];
+    s.querySelectorAll('.sc-list>li').forEach((li,i)=>{const im=pics[i]&&pics[i].cloneNode();if(im){im.className='sc-mimg';im.removeAttribute('loading');li.querySelector('.t>div')?.prepend(im)}li.tabIndex=0;li.setAttribute('role','button');pick(li,i)});
     s.querySelectorAll('.sc-steps>button').forEach((b,i)=>pick(b,i));
     s.querySelectorAll('.k').forEach(g=>{const i=+g.dataset.k;g.style.cursor='pointer';pick(g,i)});
     set(flow?n-1:0);

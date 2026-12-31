@@ -99,3 +99,7 @@
  .sc-svg text{font-size:30px}
  .sc-steps button{flex:1 1 auto;padding:10px 10px}
 }
+
+.sc-mimg{display:none}
+@media(max-width:860px){.sc-days .sc-pics{display:none}.sc-mimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin:8px 0 4px}}
+.sc-svg .k rect[fill=transparent]{pointer-events:all}
