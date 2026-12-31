@@ -8,7 +8,8 @@
     if (reduce || !window.gsap) return;
     gsap.registerPlugin(ScrollTrigger);
     let lenis = null;
-    if (window.Lenis) {
+    if (false && window.Lenis) {  // плавният скрол е махнат (31.12): страницата спира веднага
+
       lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(time => lenis.raf(time * 1000)); gsap.ticker.lagSmoothing(0);
