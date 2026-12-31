@@ -19,9 +19,9 @@ function run(stage) {
   function tick(now) {
     raf = 0; const room = stage.offsetHeight - pin.offsetHeight; if (room <= 0) return;      // страницата е скрита
     const dt = clamp((now - past) / 1000, .001, .05); past = now;
-    const goal = toT(clamp(-stage.getBoundingClientRect().top / room));
+    const hold = pin.offsetHeight * .85, goal = toT(clamp((-stage.getBoundingClientRect().top - hold) / (room - hold)));      // като Eurocatena: първо началото се скролва нормално, после тръгва филмът
     if (t < 0) t = goal; else { const k = window.__lenis ? 34 : 18, e = Math.exp(-k * dt), d = t - goal, n = v + k * d; t = goal + (d + n * dt) * e; v = (v - k * n * dt) * e; if (Math.abs(t - goal) < 5e-5 && Math.abs(v) < 1e-3) { t = goal; v = 0; } }      // критично затихваща пружина; Lenis вече изглажда колелцето, затова там е по-твърда
-    const h = soft(t, .004, .09); put(pin, '--h', h.toFixed(4)); put(pin, '--how', soft(t, .085, .125).toFixed(3)); pin.classList.toggle('gone', h > .999);
+    const h = soft(t, .004, .09); put(pin, '--h', h.toFixed(4)); put(pin, '--sy', Math.round(clamp(-stage.getBoundingClientRect().top, 0, pin.offsetHeight * 1.2)) + 'px');      // текстът в началото си отива с нормален скрол, без ефекти put(pin, '--how', soft(t, .085, .125).toFixed(3)); pin.classList.toggle('gone', h > .999);
     put(box, '--f', (soft(t, .12, .20) * (/solar|home/.test(stage.dataset.stage) ? 1 - soft(t, .86, .94) : 1)).toFixed(3));      // докато се сглобява, левият край се стопява, за да не пречи на текста
     const i = t < .085 ? -1 : Math.max(0, steps.findLastIndex(s => t >= +s.dataset.from - .004)); if (i !== on) { on = i; steps.forEach((s, k) => { s.classList.toggle('on', k === Math.max(0, i)); k === i ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'); }); }
     if (rp) { rp.firstElementChild.textContent = Math.round(clamp((t - .438) / .155) * 10); rp.classList.toggle('on', t > .40 && t < .635); }
