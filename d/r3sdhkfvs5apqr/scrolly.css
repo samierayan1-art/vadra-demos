@@ -50,9 +50,6 @@
 .sc-on .sc-cap p.on{visibility:visible}
 .sc-still .sc-cap p{margin-bottom:6px}
 /* „След курса“: стъпката светва на мястото си */
-.sc-on .steps li{transition:border-color .25s,background .25s}
-.sc-on .steps li:not(.on):not(.past){opacity:1;filter:saturate(.3) brightness(.7)}
-.sc-on .steps li.on{border-color:#A8E63D!important}
 /* телефон: стъпките се сменят на едно място */
 @media(max-width:860px){
  .sc-grid{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -65,7 +62,15 @@
  .sc-on .sc-days .sc-list .t{grid-template-rows:1fr}
  .sc-svg{max-height:none}
  .sc-flowbox{overflow:hidden;padding:10px 0}
- .sc-flowbox .sc-svg{width:760px;max-width:none;transform:translateX(calc(var(--p,0) * (100vw - 2 * max(5vw,16px) - 762px)))}
+ .sc-flowbox .sc-svg{width:760px;max-width:none}
  .sc-still .sc-flowbox .sc-svg{width:100%;transform:none}
  .sc-caps{gap:14px}.sc-caps .sc-read{font-size:40px}
 }
+
+/* по-едро на големи екрани, по-малко празно */
+@media(min-width:1700px){.sc .in{max-width:1600px!important}.sc-read{font-size:120px}.sc-list h3{font-size:22px}.sc-list .t p{font-size:17px}.sc-pics{aspect-ratio:16/11}}
+.sc-on .sc-pin{align-items:center}
+.sc+.band,.band+.sc{margin-top:0}
+@media(min-width:1800px){.f-h{font-size:min(2.4vw,62px,calc(var(--ph)*.06))!important}}
+/* бисквитки на телефон: тънка лента */
+@media(max-width:600px){html[data-skin=x] .cookie{padding:10px 12px!important;bottom:84px!important;font-size:12.5px;line-height:1.35}html[data-skin=x] .cookie p{margin:0 0 8px}html[data-skin=x] .cookie .btn{min-height:36px!important}}

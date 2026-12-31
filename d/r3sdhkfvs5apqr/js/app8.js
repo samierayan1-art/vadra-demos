@@ -39,7 +39,7 @@
 
   function init() {
     
-    countUp();
+    // countUp(); махнато: числата стоят готови
     motion();
   }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init); else init();

@@ -2,7 +2,6 @@
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const secs=[...document.querySelectorAll('[data-scrolly]')];
-  const steps=[...document.querySelectorAll('.steps')];
   if(reduce){document.documentElement.classList.add('sc-still');return}
   document.documentElement.classList.add('sc-on');
   const dots=new Map();
@@ -22,6 +21,7 @@
           s.querySelectorAll('[data-sc-num]').forEach(b=>b.textContent=String(i+1).padStart(2,'0'));
           s.querySelectorAll('.k').forEach(g=>g.classList.toggle('lit',+g.dataset.k<=i));
         }
+        const fb=s.querySelector('.sc-flowbox'),sv=fb&&fb.querySelector('.sc-svg');if(sv&&innerWidth<=860){const sh=Math.min(0,fb.clientWidth-sv.getBoundingClientRect().width/ (1));sv.style.transform='translateX('+(sh*Math.min(1,p*1.25)).toFixed(1)+'px)'}else if(sv)sv.style.transform='';
         const d=dots.get(s);
         if(d){ // токът тече по жицата между стъпките, точно колкото е скролнато
           const f=p*n,seg=Math.min(n-2,Math.max(0,Math.floor(f-0.5))),lp=Math.min(1,Math.max(0,f-0.5-seg));
@@ -29,8 +29,6 @@
           const w=d.ws[seg];if(w&&f>0.5&&lp<1){const L=w.getTotalLength(),pt=w.getPointAtLength(L*lp);d.dot.setAttribute('cx',pt.x);d.dot.setAttribute('cy',pt.y);d.dot.style.opacity=1}else d.dot.style.opacity=0;
         }
       });
-      // „След курса“ и подобните: стъпката светва, когато мине средата на екрана
-      steps.forEach(ol=>{if(ol.offsetParent===null)return;const lis=[...ol.children];let on=-1;lis.forEach((li,k)=>{if(li.getBoundingClientRect().top<vh*0.62)on=k});lis.forEach((li,k)=>{li.classList.toggle('on',k===on);li.classList.toggle('past',k<on)})});
     }
     requestAnimationFrame(frame);
   }
