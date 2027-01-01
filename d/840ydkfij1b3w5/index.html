@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>USSX: STEM кръжоци за деца и соларен курс за възрастни</title>
+<link rel="icon" href="img/ussx-mark-transparent.webp">
+<style>
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-cyrillic.woff2) format('woff2');font-weight:200 900;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;src:url(fonts/unbounded-latin.woff2) format('woff2');font-weight:200 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Nunito;src:url(fonts/nunito-cyrillic.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--navy:#0A0E1A;--navy2:#111729;--ink:#141A2B;--mut:#5B6478;--line:#E3E6EC;--bg:#F5F6F8;--blue:#3B6FE8;--sky:#6EC6F5;--lime:#A8E63D;--grad:linear-gradient(90deg,#3B6FE8,#6EC6F5 55%,#A8E63D);--r:6px;--w:1200px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font:400 17px/1.6 Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Nunito,sans-serif;font-weight:900;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:900;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mut);max-width:620px}
+.ex{display:inline-block;font:700 11px/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#7A5B00;background:#FFE9A8;border-radius:4px;padding:4px 6px;vertical-align:middle;margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--r);font:800 16px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn-g{background:var(--grad);color:#07101F}
+.btn-o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn-d{background:var(--ink);color:#fff}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* демо лента */
+.demo{background:#FFD84D;color:#2A2100;font:700 13px/1.3 Nunito,sans-serif;text-align:center;padding:7px 12px}
+/* горе */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px Unbounded,sans-serif;text-decoration:none}
+.logo img{height:32px;width:auto}
+.nav nav{display:flex;gap:24px;margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:700;font-size:15px;color:#C9D0E0}
+.nav nav a:hover{color:#fff}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.tel{font-weight:800;text-decoration:none;font-size:15px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:56px 0 72px}
+.hero h1{font-size:clamp(38px,5.6vw,76px);font-weight:900;max-width:900px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#AEB7CB;margin:18px 0 36px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.door{position:relative;display:block;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:4/3;background:#1A2236}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.door:hover img{transform:scale(1.03)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,0) 35%,rgba(10,14,26,.88))}
+.door .t{position:absolute;left:0;right:0;bottom:0;padding:28px;z-index:1}
+.door small{font:800 13px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--lime)}
+.door h3{font-size:clamp(23px,2.5vw,34px);margin:6px 0 8px;font-weight:900}
+.door p{color:#D5DBE8;margin-bottom:16px;max-width:440px}
+.door .go{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:#fff;color:var(--ink);border-radius:var(--r);padding:11px 18px}
+.door .note{position:absolute;top:14px;left:14px;z-index:1;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;color:#AEB7CB;font-weight:700;font-size:15px}
+.facts b{color:#fff}
+.third{margin-top:18px;color:#AEB7CB;font-size:15px}
+.third a{color:#fff;font-weight:800}
+/* какво правиш */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.card .b{padding:18px 18px 22px}
+.tag{font:800 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--blue)}
+.card h3{margin:6px 0}
+.card p{color:var(--mut);font-size:15.5px}
+/* екип */
+.bg{background:var(--bg)}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.person img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:10px;background:#dde2ea}
+.person h3{margin-top:14px}
+.person p{color:var(--mut);font-size:15.5px}
+.ph{aspect-ratio:4/5;border-radius:10px;border:2px dashed #C3CAD6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mut);text-align:center;padding:20px;font-weight:700}
+.nums{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.nums b{display:block;font:700 clamp(30px,3vw,40px) Unbounded,sans-serif}
+.nums span{color:var(--mut);font-weight:700}
+.src{font-size:13px;color:var(--mut);margin-top:10px}
+/* дати и цени */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.plan{border:1px solid var(--line);border-radius:10px;padding:32px;display:flex;flex-direction:column}
+.plan.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plan h3{font-size:26px;margin:6px 0 18px}
+.plan dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin-bottom:26px}
+.plan dt{color:var(--mut);font-weight:700}
+.plan.dark dt{color:#93A0BA}
+.plan dd{font-weight:800}
+.price{font:700 38px Unbounded,sans-serif;margin:2px 0 4px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.small{font-size:14.5px;color:var(--mut)}
+.plan.dark .small{color:#93A0BA}
+.plan.dark .tag{color:var(--lime)}
+/* въпроси и форма */
+.qa{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:800;font-size:17.5px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 28px Nunito,sans-serif;color:var(--blue)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--mut)}
+form{background:var(--navy);color:#fff;border-radius:10px;padding:32px;position:sticky;top:92px}
+form h3{font-size:24px;margin-bottom:6px}
+form .small{color:#93A0BA;margin-bottom:20px}
+label{display:block;font-weight:800;font-size:14.5px;margin:14px 0 6px}
+input,select{width:100%;height:50px;border-radius:var(--r);border:1px solid #2A3550;background:#131A2C;color:#fff;font:600 16px Nunito,sans-serif;padding:0 14px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#93A0BA 50%),linear-gradient(135deg,#93A0BA 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+form .btn{width:100%;margin-top:22px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:13.5px;color:#AEB7CB;margin-top:16px}
+.chk input{width:18px;height:18px;margin-top:2px;flex:none}
+.ok{display:none;text-align:center;padding:30px 0}
+form.sent .fields{display:none}
+form.sent .ok{display:block}
+/* долу */
+footer{background:var(--navy);color:#AEB7CB;padding:56px 0 28px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font:700 14px Unbounded,sans-serif;margin-bottom:12px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer li{list-style:none;margin:6px 0}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;font-size:13.5px}
+/* долен бутон на телефон */
+.mbar{display:none}
+@media (max-width:980px){
+  .grid4,.team{grid-template-columns:1fr 1fr}
+  .qa{grid-template-columns:1fr;gap:40px}
+  form{position:static}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .nav nav{display:none}
+  .nav .tel{margin-left:auto}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .nav{height:60px;gap:14px}
+  .nav .btn{display:none}
+  .hero{padding:32px 0 44px}
+  .hero .lead{margin:14px 0 24px}
+  .doors{grid-template-columns:1fr;gap:14px}
+  .door{aspect-ratio:auto;min-height:440px}
+  .door .note{right:14px;font-size:10px}
+  .nums{gap:16px 28px}
+  .nums b{font-size:26px}
+  .door .t{padding:20px}
+  .door p{font-size:15px;margin-bottom:12px}
+  .plans{grid-template-columns:1fr}
+  .plan{padding:24px}
+  .grid4{gap:12px}
+  .card .b{padding:14px}
+  .card p{font-size:14.5px}
+  .team{gap:14px}
+  .fgrid{grid-template-columns:1fr}
+  form{padding:24px}
+  .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,14,26,.96);border-top:1px solid rgba(255,255,255,.1)}
+  .mbar .btn{flex:1;min-height:46px;padding:0 10px;font-size:15px}
+  body{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Демо от Vadra за USSX. Нищо тук още не е публикувано. Жълтото „пример“ значи, че данните чакат потвърждение.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img src="img/ussx-mark-transparent.webp" alt="" width="37" height="32">USSX</a>
+    <nav aria-label="Основно меню">
+      <a href="#deca">За деца</a>
+      <a href="#ceni">Соларен курс</a>
+      <a href="#ekip">Екип</a>
+      <a href="#ceni">Дати и цени</a>
+      <a href="#vaprosi">Въпроси</a>
+    </nav>
+    <a class="tel" href="tel:+359878881815">0878 881 815</a>
+    <a class="btn btn-g" href="#zapis">Запиши се</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Тук се правят <span>истински неща.</span></h1>
+    <p class="lead">STEM кръжоци за деца от 5 до 12 години и соларен курс за възрастни, които искат нова професия. С реални инструменти, в малки групи.</p>
+    <div class="doors">
+      <a class="door" href="#deca" id="deca-door">
+        <img src="img/3d-pechat-modelirane.webp" alt="3D принтер в ателието" width="960" height="1200" fetchpriority="high">
+        <span class="ex note">пример: тук трябва снимка на дете от занятие</span>
+        <div class="t">
+          <small>За детето ми · 5–12 г.</small>
+          <h3>Кръжоци по 3D печат, роботика и Infento</h3>
+          <p>Детето проектира, сглобява и програмира. Вкъщи прибира нещо, направено от него.</p>
+          <span class="go">Виж кръжоците →</span>
+        </div>
+      </a>
+      <a class="door" href="#ceni" id="solar-door">
+        <img src="img/solar-installation-03.webp" alt="Курсисти сглобяват фотоволтаичен панел" width="900" height="1200" style="object-position:50% 60%">
+        <div class="t">
+          <small>За мен · соларен курс</small>
+          <h3>Монтажник на фотоволтаици за 6 дни</h3>
+          <p>3 вечери онлайн и 3 дни практика с реално оборудване. Подходящо и без опит.</p>
+          <span class="go">Виж курса →</span>
+        </div>
+      </a>
+    </div>
+    <div class="facts"><span><b>Пловдив</b> · Варна · Габрово</span><span>До <b>10 деца</b> в група</span><span>Следващ соларен курс: <b>22 февруари</b></span></div>
+    <p class="third">Имате идея за прототип или 3D печат по поръчка? <a href="#zapis">Вижте креативното инженерство</a></p>
+  </div>
+</section>
+
+<section class="sec" id="deca">
+  <div class="wrap">
+    <h2>Какво ще направите.</h2>
+    <p class="lead">Всеки курс завършва с нещо готово в ръцете. Ето какво правят децата и курсистите.</p>
+    <div class="grid4">
+      <article class="card"><img src="img/3d-pechat-modelirane.webp" alt="3D принтер печата модел" loading="lazy" width="960" height="1200"><div class="b"><span class="tag">Деца · 8–12 г.</span><h3>3D печат</h3><p>Моделират свой обект, печатат го и си го взимат вкъщи.</p></div></article>
+      <article class="card"><img src="img/robotika-programirane.webp" alt="Таблет с програма за робот" loading="lazy" width="960" height="1200"><div class="b"><span class="tag">Деца · 8–12 г.</span><h3>Lego роботика</h3><p>Сглобяват робот и го програмират. Накрая има мини-турнир.</p></div></article>
+      <article class="card"><img src="img/infento-inzhenerstvo.webp" alt="Комплект Infento" loading="lazy" width="960" height="1200"><div class="b"><span class="tag">Деца · 5–12 г.</span><h3>Infento</h3><p>Строят истинско превозно средство и накрая го карат сами.</p></div></article>
+      <article class="card"><img src="img/solar-installation-02.webp" alt="Монтирани фотоволтаични панели" loading="lazy" width="900" height="1200"><div class="b"><span class="tag">Възрастни · 6 дни</span><h3>Соларна система</h3><p>Релси, панели, инвертор и пускане на реален обект.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg" id="ekip">
+  <div class="wrap">
+    <h2>Кой преподава.</h2>
+    <p class="lead">Учите от хората, които всеки ден монтират и изграждат системи.</p>
+    <div class="team">
+      <div class="person"><img src="img/ivaylo-stefanov.webp" alt="Ивайло Стефанов" loading="lazy" width="1004" height="1200"><h3>Ивайло Стефанов</h3><p>Управител</p></div>
+      <div class="person"><img src="img/stefan-malinov.webp" alt="Стефан Малинов" loading="lazy" width="816" height="1200"><h3>Стефан Малинов</h3><p>Ръководител монтажна група 1</p></div>
+      <div class="person"><img src="img/petyo-petkov.webp" alt="Петьо Петков" loading="lazy" width="899" height="1200"><h3>Петьо Петков</h3><p>Ръководител монтажна група 2</p></div>
+      <div class="person"><div class="ph">Преподаватели на кръжоците<span class="ex">пример</span><span style="font-weight:600;font-size:14px">Снимка, име и опит предстоят</span></div></div>
+    </div>
+    <div class="nums">
+      <div><b>12+</b><span>години полеви опит</span></div>
+      <div><b>4</b><span>учебни центъра в България</span></div>
+      <div><b>5000+</b><span>обучени техници</span></div>
+    </div>
+    <p class="src">Данни на USS X Academy, ussxacademy.bg</p>
+  </div>
+</section>
+
+<section class="sec" id="ceni">
+  <div class="wrap">
+    <h2>Дати и цени.</h2>
+    <p class="lead">Всичко на едно място, без да търсите.</p>
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">За деца</span>
+        <h3>STEM кръжок</h3>
+        <dl>
+          <dt>Продължителност</dt><dd>8 занятия по 90 минути</dd>
+          <dt>Група</dt><dd>До 10 деца</dd>
+          <dt>Градове</dt><dd>Пловдив, Варна, Габрово</dd>
+          <dt>Следваща група</dt><dd>Средата на януари <span class="ex">пример</span></dd>
+        </dl>
+        <div class="price">140 € <span class="ex">пример</span></div>
+        <p class="small">3D печат и роботика. Infento: 120 € (пример). Регистрацията е безплатна, плащате на място.</p>
+        <p style="margin-top:22px"><a class="btn btn-d" href="#zapis" data-pick="kid">Запиши дете</a></p>
+      </div>
+      <div class="plan dark">
+        <span class="tag">За възрастни · USS X Academy</span>
+        <h3>Соларен курс</h3>
+        <dl>
+          <dt>Следваща група</dt><dd>22–27 февруари 2027</dd>
+          <dt>Къде</dt><dd>Габрово и Пловдив</dd>
+          <dt>Формат</dt><dd>3 вечери онлайн от 19:00 + 3 дни практика</dd>
+          <dt>Накрая</dt><dd>Удостоверение след изпит</dd>
+        </dl>
+        <div class="price">470 €</div>
+        <p class="small">За първите 10 в група. Стандартна цена 570 € с ДДС. Дуо за двама 800 €.</p>
+        <p style="margin-top:22px"><a class="btn btn-g" href="#zapis" data-pick="solar">Запази място</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg" id="vaprosi">
+  <div class="wrap qa">
+    <div>
+      <h2>Въпроси.</h2>
+      <details><summary>Трябва ли детето да има опит?</summary><p>Не. Във формата избирате ниво: начинаещ, малко опит или има опит.</p></details>
+      <details><summary>За каква възраст са кръжоците?</summary><p>3D печат и Lego роботика са за 8–12 години. Infento е за 5–12 години.</p></details>
+      <details><summary>Мога ли да откажа записването?</summary><p>Да, безплатно до 48 часа преди началото на курса. <span class="ex">пример</span></p></details>
+      <details><summary>Мога ли да се запиша на соларния курс без опит?</summary><p>Да. Курсът е подходящ и за начинаещи, и за техници.</p></details>
+      <details><summary>Какъв документ получавам след соларния курс?</summary><p>Удостоверение за професионално обучение, след успешно положен изпит.</p></details>
+      <details><summary>Помагате ли за работа след курса?</summary><p>Ако желаете, изпращаме CV-то ви до ЕРП дружества и соларни фирми. Всеки работодател решава сам.</p></details>
+    </div>
+    <form id="zapis" novalidate>
+      <div class="fields">
+        <h3>Запишете се</h3>
+        <p class="small">Обаждаме се до 1 работен ден и уточняваме всичко. <span class="ex">пример</span></p>
+        <label for="f-name">Име</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-tel">Телефон</label>
+        <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+        <label for="f-what">За какво</label>
+        <select id="f-what" name="what">
+          <option value="kid58">Кръжок за дете 5–8 г.</option>
+          <option value="kid812">Кръжок за дете 8–12 г.</option>
+          <option value="solar">Соларен курс</option>
+          <option value="system">Соларна система за дома</option>
+          <option value="proto">3D печат или прототип</option>
+        </select>
+        <label class="chk"><input type="checkbox" required> Съгласен/на съм с Политиката за поверителност.</label>
+        <button class="btn btn-g" type="submit">Изпрати</button>
+        <p class="small" style="margin:12px 0 0">Демо: формата още не изпраща данни.</p>
+      </div>
+      <div class="ok"><h3>Благодарим!</h3><p class="small" style="margin-top:8px">Ще ви се обадим на посочения телефон.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top" style="color:#fff"><img src="img/ussx-mark-transparent.webp" alt="" width="37" height="32">USSX</a><p style="margin-top:12px;max-width:320px">Ателие за 3D печат и зелени технологии. Учим деца да създават с реални технологии и обучаваме соларни специалисти.</p></div>
+      <div><h4>Контакт</h4><ul><li><a href="tel:+359878881815">0878 881 815</a></li><li><a href="mailto:ussxoffice.mihaylov@yahoo.com">ussxoffice.mihaylov@yahoo.com</a></li></ul></div>
+      <div><h4>Къде сме</h4><ul><li>Пловдив, бул. „Христо Ботев“ 27А</li><li>Габрово, ул. „Никола Войновски“ 8</li></ul></div>
+      <div><h4>Семейството USSX</h4><ul><li><a href="https://ussxsolar.com" target="_blank" rel="noopener">USSX Solar ↗</a></li><li><a href="https://ussxacademy.bg" target="_blank" rel="noopener">USSX Academy ↗</a></li><li><a href="https://ussxcreative.com" target="_blank" rel="noopener">USSX Creative ↗</a></li></ul></div>
+    </div>
+    <p class="copy">© 2027 USSX · Поверителност · Общи условия · Бисквитки</p>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-o" href="tel:+359878881815">Обади се</a><a class="btn btn-g" href="#zapis">Запиши се</a></div>
+
+<script>
+document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-what').value=a.dataset.pick==='solar'?'solar':'kid812'})});
+document.getElementById('zapis').addEventListener('submit',function(e){e.preventDefault();var f=e.target;var ok=f.querySelector('#f-name').value.trim()&&f.querySelector('#f-tel').value.trim()&&f.querySelector('.chk input').checked;if(!ok){(f.querySelector('#f-name').value.trim()?f.querySelector('#f-tel'):f.querySelector('#f-name')).focus();return}f.classList.add('sent')});
+</script>
+</body>
+</html>
