@@ -707,7 +707,7 @@ html[data-skin=x] .band{padding-top:52px;padding-bottom:52px}
 <link rel="stylesheet" href="film.css">
 <link rel="stylesheet" href="scrolly.css">
 <link rel="stylesheet" href="hero.css">
-<script>(function(){var h=new URLSearchParams(location.search).get('hero');if(/^[abc]$/.test(h))document.documentElement.dataset.hero=h})();</script>
+<script>(function(){var h=new URLSearchParams(location.search).get('hero');document.documentElement.dataset.hero=/^[abc]$/.test(h)?h:'c'})();</script>
 
 <script>
 // Филмът тръгва само ако човекът не е изключил движението, не пести данни и телефонът не е легнал. Иначе остава същото съдържание със снимки.
